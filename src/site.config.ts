@@ -49,7 +49,7 @@ export const theme: ThemeUserConfig = {
   header: {
     menu: [
       { title: 'Blog', link: '/blog' },
-      { title: 'Projects', link: 'https://github.com/tavis-jiang/obsidian_notes' },
+      { title: 'Projects', link: '/project-gallery' },
       { title: 'Links', link: '/links' },
       { title: 'About', link: '/about' }
     ]
