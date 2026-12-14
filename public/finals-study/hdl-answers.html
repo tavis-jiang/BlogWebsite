@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从具体例子开始的原创期末自学资料。"><title>解析 · HDL 期末复习｜为什么流水线跑得更快，第一份结果却来得更晚？</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="/communication-textbook/vendor/katex.min.css"></head><body><nav aria-label="站点导航"><a href="./">← 期末复习书架</a><a href="/communication-textbook/unit-05.html">通信原理第五章正式版</a></nav><main id="main"><article><p class="kicker">习题解析 · 先做再看</p><h1>习题解析</h1><p>HDL 期末复习｜为什么流水线跑得更快，第一份结果却来得更晚？ · <a href="hdl.html#solutions">回到讲义</a></p><ol>
+<li>最短周期 1.2+8.4+0.6=10.2 ns，约 98.0 MHz。最早变化在 0.35 ns，短于需保持的 0.5 ns，故保持裕量 −0.15 ns。加大周期不能修同一时钟沿附近的保持问题。</li>
+<li>原周期 26 ns，单份 26 ns，3 份 78 ns；两级周期 18 ns，单份 36 ns，最后一份 36+2×18=72 ns。单份原设计快，3 份流水快。</li>
+<li>两级使用同一节拍；第一级要到 16+2=18 ns 才能安全交接。若 II=2，流水每 36 ns 才可接收一份；原设计每 26 ns 一份，因此流水的稳态吞吐反而较低。</li>
+</ol>
+</article></main><footer>期末复习书架 · 自学补充，不是考试公告。不记录成绩或代答。</footer></body></html>
