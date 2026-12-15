@@ -1,7 +1,10 @@
 ---
 import PageLayout from '@/layouts/BaseLayout.astro'
 import '@/assets/styles/study-board.css'
-import board from '@/generated/study-board.html?raw'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const board = readFileSync(resolve('src/generated/study-board.html'), 'utf8')
 ---
 
 <PageLayout
