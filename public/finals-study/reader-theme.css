@@ -105,3 +105,6 @@
   body:has(.study-reader) #highlight-gradient,
   body:has(.study-reader) #main-container > footer { display:none!important }
 }
+
+/* Keep the shared blue hue, but give small light-mode controls enough contrast. */
+html:not(.dark) .study-reader { --study-accent:color-mix(in srgb,hsl(var(--primary)) 72%,hsl(var(--foreground))); }

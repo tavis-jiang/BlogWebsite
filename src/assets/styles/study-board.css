@@ -12,3 +12,6 @@
 
 
 @media(max-width:639px){.board-hero h1{font-size:1.5rem;line-height:2rem}.board-row-head h2{font-size:1.125rem}}
+
+/* Keep the shared blue hue, but give small light-mode controls enough contrast. */
+html:not(.dark) .board-shell { --accent:color-mix(in srgb,hsl(var(--primary)) 72%,hsl(var(--foreground))); }
