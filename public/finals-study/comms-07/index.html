@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第 7 章　最佳判决与误码率</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}.chapter-solution{margin:.6rem 0;padding:.7rem .95rem;border:1px solid #a8aeb8;border-radius:.5rem}.chapter-solution summary{cursor:pointer;font-weight:650}.chapter-solution[open] summary{margin-bottom:.7rem}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理总目录</a><a href="/communication-textbook/unit-05.html">第5章</a></nav><main id="main"><article><h1 id="第-7-章-最佳判决与误码率">第 7 章　最佳判决与误码率</h1><p class="subtle"><a href="#习题">跳到习题</a> · <a href="#solutions">跳到解析</a> · <a href="source.md" download>下载本章 Markdown（含解析）</a></p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第 7 章　最佳判决与误码率</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}.chapter-solution{margin:.6rem 0;padding:.7rem .95rem;border:1px solid #a8aeb8;border-radius:.5rem}.chapter-solution summary{cursor:pointer;font-weight:650}.chapter-solution[open] summary{margin-bottom:.7rem}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理总目录</a><a href="/communication-textbook/unit-05.html">第5章</a></nav><main id="main"><article><h1 id="第-7-章-最佳判决与误码率">第 7 章　最佳判决与误码率</h1><p class="subtle"><a href="#习题">跳到习题</a> · <a href="#solutions">跳到解析</a> · <a href="source.md" download>下载本章 Markdown（含解析）</a></p><details class="toc" open><summary>本页目录</summary><ul><li><a href="#最佳到底是让什么最小">7.1 最佳到底是让什么最小？</a></li><li><a href="#等方差高斯为什么门限会移动">7.2 等方差高斯：为什么门限会移动？</a></li><li><a href="#非高斯判决最优区可以断成三段">7.3 非高斯判决：最优区可以断成三段</a></li><li><a href="#把一段波形变成一个点为什么最近就对">7.4 把一段波形变成一个点：为什么最近就对？</a></li><li><a href="#本班-7-8单支可能不够但也可能刚好最优">7.5 本班 7-8：单支可能不够，但也可能刚好最优</a></li><li><a href="#多元相位未知和仿真别混用三个结论">7.6 多元、相位未知和仿真：别混用三个结论</a></li><li><a href="#习题">习题</a></li><li><a href="#solutions">习题解析</a></li></ul></details>
 <p>你听见一个声音像“1”，接收机就一定该判 1 吗？不一定。假如发 0
 的次数是发 1 的九倍，那么“有点像
 1”通常还不够。究竟要多像？这一章要把这个直觉变成一个可以计算、也可以用面积和距离检查的规则。</p>
@@ -337,7 +337,7 @@ AWGN。指定模板
 0.01；随后一万次零个比特错，说明真实误码率等于
 0。”指出这两句各缺什么条件。</li>
 </ol>
-<p><a href="../comms-07-answers/">做完再看独立答案</a></p>
+<p><a href="#solutions">做完再看本页解析</a></p>
 <section aria-labelledby="solutions"><h2 id="solutions">习题解析</h2><p>先独立作答，再展开核对。不需要离开本页。</p><p>先对照每题的第一句。如果第一步不同，回正文重画判决区或重新标投影，不必一开始就重算最后的数字。</p>
 <details class="chapter-solution"><summary>1. 先验与代价：看谁在压低判 1
 门槛</summary>

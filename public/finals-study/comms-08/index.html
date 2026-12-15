@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通信原理第 8
 章｜数字调制与同步</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}.chapter-solution{margin:.6rem 0;padding:.7rem .95rem;border:1px solid #a8aeb8;border-radius:.5rem}.chapter-solution summary{cursor:pointer;font-weight:650}.chapter-solution[open] summary{margin-bottom:.7rem}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理总目录</a><a href="/communication-textbook/unit-05.html">第5章</a></nav><main id="main"><article><h1 id="通信原理第-8-章数字调制与同步">通信原理第 8
-章｜数字调制与同步</h1><p class="subtle"><a href="#习题原创解析在本页末尾">跳到习题</a> · <a href="#solutions">跳到解析</a> · <a href="source.md" download>下载本章 Markdown（含解析）</a></p>
+章｜数字调制与同步</h1><p class="subtle"><a href="#习题原创答案另页">跳到习题</a> · <a href="#solutions">跳到解析</a> · <a href="source.md" download>下载本章 Markdown（含解析）</a></p><details class="toc" open><summary>本页目录</summary><ul><li><a href="#为什么同一个频率能传两个数">8.1 为什么同一个频率能传两个数？</a></li><li><a href="#判错取决于距离以及接收机实际看到了什么">8.2 判错取决于距离，以及接收机实际看到了什么</a></li><li><a href="#qpsk-不是多发一位所以每位更可靠">8.3 QPSK 不是“多发一位，所以每位更可靠”</a></li><li><a href="#方形-qam先理解判决门限再比较平均能量">8.4 方形 QAM：先理解判决门限，再比较平均能量</a></li><li><a href="#圆环星座不要只比最外的半径">8.5 圆环星座：不要只比最外的半径</a></li><li><a href="#差分比变化msk-积累相位">8.6 差分比变化，MSK 积累相位</a></li><li><a href="#带宽写清净速率线路速率符号率分别数什么">8.7 带宽：写清净速率、线路速率、符号率分别数什么</a></li><li><a href="#载波码元帧同步不要用同一种对齐解决">8.8 载波、码元、帧同步：不要用同一种“对齐”解决</a></li><li><a href="#习题原创答案另页">习题</a></li><li><a href="#solutions">习题解析</a></li></ul></details>
 <p>EST3306-02。依据本班公开教材新版 Unit 08 与历史 B 卷解析的 10.18
 专节。历史版另编号，本章不能代替本届考纲。前置知识：带通信号用低通等效表示；匹配滤波器输出供采样判决。先学讲解，再独立完成习题。</p>
 <h2 id="讲解">讲解</h2>
@@ -329,7 +329,7 @@ ISI</td>
 <p><strong>例 8.6。</strong> 例 8.1
 左上等点虽都落在四簇中心，但如果已知发送的右上 00 每次收到左上，很像 90°
 相位模糊，不是判决阈值设歪。另一个系统点的符号都能正确读出，却报每包首字段向后错一位，就查帧起点而不是旋转载波。</p>
-<h2 id="习题原创解析在本页末尾">习题（原创；解析在本页末尾）</h2>
+<h2 id="习题原创答案另页">习题（原创；解析在本页末尾）</h2>
 <ol type="1">
 <li>沿用例 8.1，发送 10000111。列每两位分组、I/Q 符号及余弦相位。线路率
 40 kbit/s，求
