@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第9章　习题解析</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理第6–9章</a><a href="/communication-textbook/unit-05.html">第5章原版</a></nav><main id="main"><article><h1 id="第9章-习题解析">第9章　习题解析</h1><p class="subtle"><a href="source.md" download>下载 Markdown</a></p>
+<p><a href="../comms-09/">回第9章讲解与题面</a></p>
+<ol type="1">
+<li>先算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.25</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.75</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">P(Y=1)=0.25(0.9)+0.75(0.1)=0.3</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.88129</mn></mrow><annotation encoding="application/x-tex">H(Y)=H_2(0.3)\approx0.88129</annotation></semantics></math>；给定输入后的翻转条件熵是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.46900</mn></mrow><annotation encoding="application/x-tex">H_2(0.1)\approx0.46900</annotation></semantics></math>，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>≈</mo><mn>0.41230</mn></mrow><annotation encoding="application/x-tex">I\approx0.41230</annotation></semantics></math>
+bit/次。改成等概才让输出熵达到 1；因此容量是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.53100</mn><annotation encoding="application/x-tex">0.53100</annotation></semantics></math>
+bit/次，不等于本题实际互信息。</li>
+<li>保证纠
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lfloor(5-1)/2\rfloor=2</annotation></semantics></math>
+位；若只检不纠，保证检 4 位。总错至多 3 时，与任意其他码字的距离至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">5-3=2</annotation></semantics></math>，不在其他码字的一错球内，所以满足问题中的联合要求；并不等于三错可修复。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>01</mn><annotation encoding="application/x-tex">01</annotation></semantics></math>
+取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+的第二行，得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>011</mn><annotation encoding="application/x-tex">011</annotation></semantics></math>。校验
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>
+得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⊕</mo><mn>1</mn><mo>⊕</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\oplus1\oplus1=1</annotation></semantics></math>，不能定位：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>011</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>110</mn></mrow><annotation encoding="application/x-tex">011,101,110</annotation></semantics></math>
+都只离收到的串一步。</li>
+<li>4、2、1 三组综合症为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>010</mn><annotation encoding="application/x-tex">010</annotation></semantics></math>。其中
+2 组的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,1,1)</annotation></semantics></math>
+异或为 1，另两组为 0。翻位置 2 还原
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0110011</mn><annotation encoding="application/x-tex">0110011</annotation></semantics></math>，取
+3、5、6、7 得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011</mn><annotation encoding="application/x-tex">1011</annotation></semantics></math>。若真实错在
+1、2 位，综合症
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>001</mn><mo>⊕</mo><mn>010</mn><mo>=</mo><mn>011</mn></mrow><annotation encoding="application/x-tex">001\oplus010=011</annotation></semantics></math>，会诱导按单错翻位置
+3。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1010000</mn><annotation encoding="application/x-tex">1010000</annotation></semantics></math>
+异或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011000</mn><annotation encoding="application/x-tex">1011000</annotation></semantics></math>
+得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0001000</mn><annotation encoding="application/x-tex">0001000</annotation></semantics></math>，再异或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0001011</mn><annotation encoding="application/x-tex">0001011</annotation></semantics></math>
+得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0000011</mn><annotation encoding="application/x-tex">0000011</annotation></semantics></math>。故余数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>011</mn><annotation encoding="application/x-tex">011</annotation></semantics></math>、帧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1010011</mn><annotation encoding="application/x-tex">1010011</annotation></semantics></math>。取错误图样
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0001011</mn><annotation encoding="application/x-tex">0001011</annotation></semantics></math>，它可被生成式整除，所以收成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011000</mn><annotation encoding="application/x-tex">1011000</annotation></semantics></math>
+仍可能通过。</li>
+<li>五个窗口为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>110</mn><mo>,</mo><mn>011</mn><mo>,</mo><mn>001</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">100,110,011,001,000</annotation></semantics></math>；输出对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>11</mn><mo>,</mo><mn>00</mn></mrow><annotation encoding="application/x-tex">11,01,01,11,00</annotation></semantics></math>。名义码率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>，本帧三位信息、十位发送，有效码率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">3/10</annotation></semantics></math>。三行交织的第
+1 和第 4 个连错位落在同一行，若每行只能纠一位就没有保证。</li>
+</ol>
+<div class="answer-jump"><a href="../comms-09/">第9章讲解</a>　<a href="../communication-later/">回四章目录</a></div></article></main><footer>通信原理 EST3306-02 · 期末自学补充，不替代本学期考试公告。</footer></body></html>

@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第 7
+章　最佳判决与误码率：习题解答</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理第6–9章</a><a href="/communication-textbook/unit-05.html">第5章原版</a></nav><main id="main"><article><h1 id="第-7-章-最佳判决与误码率习题解答">第 7
+章　最佳判决与误码率：习题解答</h1><p class="subtle"><a href="source.md" download>下载 Markdown</a></p><details class="toc" open><summary>本页目录</summary><ul><li><a href="#先验与代价看谁在压低判-1-门槛">1. 先验与代价：看谁在压低判 1
+门槛</a></li><li><a href="#方差不同宽高斯在两个远尾占优">2.
+方差不同：宽高斯在两个远尾占优</a></li><li><a href="#支持区根不存在不代表永远判-0">3. 支持区：根不存在，不代表永远判
+0</a></li><li><a href="#三角密度先求边界再分别积分">4.
+三角密度：先求边界，再分别积分</a></li><li><a href="#两维只看一维用勾股定理检查损失">5.
+两维只看一维：用勾股定理检查损失</a></li><li><a href="#ook开脉冲能量不是平均能量">6. OOK：开脉冲能量不是平均能量</a></li><li><a href="#本班-7-8从半区间积分独立核对">7. 本班
+7-8：从半区间积分独立核对</a></li><li><a href="#gray-与零观察错误">8. Gray 与零观察错误</a></li></ul></details>
+<p>先对照每题的第一句。如果第一步不同，回正文重画判决区或重新标投影，不必一开始就重算最后的数字。</p>
+<h2 id="先验与代价看谁在压低判-1-门槛">1. 先验与代价：看谁在压低判 1
+门槛</h2>
+<p>等代价下
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>0</mn><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mi>/</mi><mn>0.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>ln</mo><mn>4</mn><mo>≈</mo><mn>0.6931</mn></mrow><annotation encoding="application/x-tex">\gamma=0+\tfrac12\ln(0.8/0.2)=\tfrac12\ln 4\approx0.6931</annotation></semantics></math>，因为
+0 多，判 1 得看到更强证据。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>01</mn></msub><mo>=</mo><mn>5</mn><msub><mi>C</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">C_{01}=5C_{10}</annotation></semantics></math>
+后，比的是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>C</mi><mn>10</mn></msub><msub><mi>π</mi><mn>0</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mn>01</mn></msub><msub><mi>π</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\Lambda(y)&gt; C_{10}\pi_0/(C_{01}\pi_1)=0.8</annotation></semantics></math>，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mi>−</mi><mn>0.1116</mn></mrow><annotation encoding="application/x-tex">\gamma=\tfrac12\ln(0.8)\approx-0.1116</annotation></semantics></math>。漏判更贵，判
+1 反倒更积极。代价与先验的效果可以相反。</p>
+<h2 id="方差不同宽高斯在两个远尾占优">2.
+方差不同：宽高斯在两个远尾占优</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mi>/</mi><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">f_1/f_0=\tfrac12 e^{3y^2/8}</annotation></semantics></math>。判
+1 等价于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>&gt;</mo><mn>8</mn><mo>ln</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">y^2&gt;8\ln 2/3</annotation></semantics></math>。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msqrt><mrow><mn>8</mn><mo>ln</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msqrt><mo>≈</mo><mn>1.360</mn></mrow><annotation encoding="application/x-tex">a=\sqrt{8\ln2/3}\approx1.360</annotation></semantics></math>，两条远尾
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">|y|&gt;a</annotation></semantics></math>
+判 1，中心判
+0。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">A</mi></mrow></msub><mo>=</mo><mn>2</mn><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{FA}}=2Q(a)</annotation></semantics></math>，而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>1</mn></msub><annotation encoding="application/x-tex">H_1</annotation></semantics></math>
+标准差为
+2，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi mathvariant="normal">M</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\mathrm{M}}=1-2Q(a/2)</annotation></semantics></math>。所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_e=\tfrac12[2Q(a)+1-2Q(a/2)].
+</annotation></semantics></math></p>
+<p>检验：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math>
+在两类下密度都一样，不可能用只朝右切一刀的规则来达到最优。</p>
+<h2 id="支持区根不存在不代表永远判-0">3. 支持区：根不存在，不代表永远判
+0</h2>
+<p>在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>
+内，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f_0=1/2</annotation></semantics></math>，要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>&gt;</mo><mn>2</mn><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f_1&gt;2f_0=1</annotation></semantics></math>
+才判 1。但
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma=1/2</annotation></semantics></math>
+的高斯峰值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.798</mn></mrow><annotation encoding="application/x-tex">1/(\sqrt{2\pi}/2)\approx0.798</annotation></semantics></math>，到不了
+1；所以区间内都判 0。外侧依然只有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>1</mn></msub><annotation encoding="application/x-tex">H_1</annotation></semantics></math>
+支持，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|y|&gt;1</annotation></semantics></math>
+判 1。虚警 0，漏判
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\Phi(2)-1</annotation></semantics></math>，等先验下平均错误
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>≈</mo><mn>0.47725</mn></mrow><annotation encoding="application/x-tex">\Phi(2)-1/2\approx0.47725</annotation></semantics></math>。这里是在评价一个<strong>给定</strong>门限
+2 的判决器，不是做等先验最优；不要被“求错误率”误导成自动把门限改回
+1。</p>
+<h2 id="三角密度先求边界再分别积分">4.
+三角密度：先求边界，再分别积分</h2>
+<p>重叠区要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>&gt;</mo><mn>0.6</mn><mi>/</mi><mn>0.4</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">(2-r)/[4(1-r)]&gt;0.6/0.4=1.5</annotation></semantics></math>，整理得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">r&gt;4/5</annotation></semantics></math>。外侧在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1&lt;r&lt;2</annotation></semantics></math>
+仍判 1。因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">A</mi></mrow></msub><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>25</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi mathvariant="normal">M</mi></msub><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>16</mn><mi>/</mi><mn>25</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_{\mathrm{FA}}=2\int_{4/5}^{1}(1-x)\,dx=1/25,\qquad
+P_{\mathrm{M}}=2\int_0^{4/5}(2-x)/4\,dx=16/25.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mn>0.6</mn><mi>/</mi><mn>25</mn><mo>+</mo><mn>0.4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mi>/</mi><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.28</mn></mrow><annotation encoding="application/x-tex">P_e=0.6/25+0.4(16/25)=0.28</annotation></semantics></math>。用同样先验评价旧
+ML，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mi>/</mi><mn>9</mn><mo>+</mo><mn>0.4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.2889</mn></mrow><annotation encoding="application/x-tex">0.6/9+0.4(5/9)\approx0.2889</annotation></semantics></math>；重新最优化后的错误率不能高于它。恒判
+0 的错误率为 0.4，所以 MAP 也要胜过这一基准。</p>
+<h2 id="两维只看一维用勾股定理检查损失">5.
+两维只看一维：用勾股定理检查损失</h2>
+<p>指定模板的两个均值为 0 和 3，噪声方差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N_0/2</annotation></semantics></math>，门限
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.5</mn><annotation encoding="application/x-tex">1.5</annotation></semantics></math>，错率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><msqrt><mrow><mn>2</mn><msub><mi>N</mi><mn>0</mn></msub></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(3/\sqrt{2N_0})</annotation></semantics></math>。完整差向量长度为
+5，最佳错率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><msqrt><mrow><mn>2</mn><msub><mi>N</mi><mn>0</mn></msub></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(5/\sqrt{2N_0})</annotation></semantics></math>。同错误率下，指定相关器需要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">25/9</annotation></semantics></math>
+倍的信噪比，损失
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>25</mn><mi>/</mi><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>4.44</mn></mrow><annotation encoding="application/x-tex">10\log_{10}(25/9)\approx4.44</annotation></semantics></math>
+dB。改用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=(3,4)</annotation></semantics></math>
+或其任一正比例归一化即可。若直接用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=(3,4)</annotation></semantics></math>，输出均值
+0 和 25，门限 12.5，方差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">25N_0/2</annotation></semantics></math>，自变量仍是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><msqrt><mrow><mn>2</mn><msub><mi>N</mi><mn>0</mn></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">5/\sqrt{2N_0}</annotation></semantics></math>。</p>
+<h2 id="ook开脉冲能量不是平均能量">6. OOK：开脉冲能量不是平均能量</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>b</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>+</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">E_b=(0+8)/2=4</annotation></semantics></math>。OOK
+差波形平方距离
+8，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>e</mi><mo>,</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">K</mi></mrow></mrow></msub><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>8</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>2</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.07865</mn></mrow><annotation encoding="application/x-tex">P_{e,\mathrm{OOK}}=Q(\sqrt{8/(2\cdot 2)})=Q(\sqrt2)\approx0.07865</annotation></semantics></math>。同平均
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>b</mi></msub><annotation encoding="application/x-tex">E_b</annotation></semantics></math>
+的相反信号距离平方是
+16，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>e</mi><mo>,</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi></mrow></mrow></msub><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.02275</mn></mrow><annotation encoding="application/x-tex">P_{e,\mathrm{anti}}=Q(2)\approx0.02275</annotation></semantics></math>。对这种理想等概比较，相反信号同误码率所需平均能量的一半（约
+3.01 dB），不是错率刚好减半。</p>
+<h2 id="本班-7-8从半区间积分独立核对">7. 本班
+7-8：从半区间积分独立核对</h2>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">B=A^2T</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>B</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">E_1=2(T/2)(A/2)^2=B/4</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>B</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">E_0=(T/2)(-A)^2=B/2</annotation></semantics></math>。差模板两半取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>A</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3A/2,A/2</annotation></semantics></math>，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>Δ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>B</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\|\Delta\|^2=5B/4</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>∣</mo><msub><mi>H</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">U\mid H_1</annotation></semantics></math>
+的均值为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>A</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>A</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mi>/</mi><mn>2</mn><mo>=</mo><mi>B</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(A/2)(3A/2+A/2)T/2=B/2</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">U\mid H_0</annotation></semantics></math>
+的均值为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>A</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mi>/</mi><mn>2</mn><mo>=</mo><mi>−</mi><mn>3</mn><mi>B</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">(-A)(3A/2)T/2=-3B/4</annotation></semantics></math>。中点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>B</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">-B/8</annotation></semantics></math>；方差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msub><mi>N</mi><mn>0</mn></msub><mi>B</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">5N_0B/8</annotation></semantics></math>；从任一均值到中点的距离
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>B</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">5B/8</annotation></semantics></math>。两者相除后
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>e</mi><mo>,</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>5</mn><mi>B</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><msub><mi>N</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{e,\mathrm{opt}}=Q(\sqrt{5B/(8N_0)})</annotation></semantics></math>。几何、均值和能量三条路线应落到同一结果。</p>
+<h2 id="gray-与零观察错误">8. Gray 与零观察错误</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>b</mi></msub><mo>≈</mo><msub><mi>P</mi><mi>s</mi></msub><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">P_b\approx P_s/3</annotation></semantics></math>
+要求大部分判错只掉到相差一比特的近邻，Gray
+标签本身并不保证；偏离近邻时一错可能翻多个比特。严格做法是把每个发送符号到各错误符号的转移概率乘以标签之间的汉明距离，按先验加权，再除以每符号比特数。零观察错误时，假设独立试验，真实错误率的一侧
+95% 上界约为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10000</mn><mo>=</mo><mn>0.0003</mn></mrow><annotation encoding="application/x-tex">3/10000=0.0003</annotation></semantics></math>；真实值并没有被证明为零。</p>
+<p><a href="../comms-07/">回到第 7 章讲解</a></p>
+<div class="answer-jump"><a href="../comms-07/">第7章讲解</a>　<a href="../communication-later/">回四章目录</a></div></article></main><footer>通信原理 EST3306-02 · 期末自学补充，不替代本学期考试公告。</footer></body></html>

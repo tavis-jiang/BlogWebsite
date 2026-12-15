@@ -1,0 +1,435 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第六章　匹配滤波与相关接收</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理第6–9章</a><a href="/communication-textbook/unit-05.html">第5章原版</a></nav><main id="main"><article><h1 id="第六章-匹配滤波与相关接收">第六章　匹配滤波与相关接收</h1><p class="subtle"><a href="source.md" download>下载 Markdown</a></p><details class="toc" open><summary>本页目录</summary><ul><li><a href="#匹配滤波器让指定时刻的输出信噪比最大">6.1
+匹配滤波器：让指定时刻的输出信噪比最大</a></li><li><a href="#从矩形到有符号拼图写出全过程而非只报峰值">6.2
+从矩形到有符号拼图：写出全过程而非只报峰值</a></li><li><a href="#相关接收只有在判决时刻才等于匹配滤波输出">6.3
+相关接收：只有在判决时刻，才等于匹配滤波输出</a></li><li><a href="#两路噪声相关不相关要看两路用的模板">6.4
+两路噪声相关不相关，要看两路用的模板</a></li><li><a href="#有色噪声与模板失配什么时候该少听一部分">6.5
+有色噪声与模板失配：什么时候该少听一部分？</a></li><li><a href="#习题">习题</a></li></ul></details>
+<p>通信原理 EST3306-02 · 自学讲解</p>
+<p><strong>收到了整条有噪声的曲线，接收机为什么可以只留下一个数？</strong>
+可以先把一段接收波形想成一串测量值。例如已知信号前后两段应当一正一负，观测却是前半
+2.4、后半 −1.6。两段直接求和只有
+0.8；按已知形状先翻转第二段的符号再求和，却得到
+4.0。信号在正确方向上相加了，和那个方向无关的波动不再全被计入。匹配滤波就把这个想法从两段推广到连续时间。</p>
+<p>本章沿<a
+href="https://tavis-jiang.github.io/communication-textbook/unit-06.html">本班第六章</a>的五节主线，补上几何直觉、推导和独立练习。与<a
+href="https://tavis-jiang.github.io/communication-textbook/homework-06.html">本班第六次作业</a>中有色噪声、6-4
+正弦码元、6-5 双相码元相互对照；例题数字另编。本稿未直接读取原 Canvas
+课件或评分细则，不声明期末必考范围。<a
+href="https://tavis-jiang.github.io/communication-textbook/exam.html">原卷解析</a>的第
+VII 题解析并非官方答案。练习请先独立完成，再看独立解析。</p>
+<p><strong>接住第五章。</strong>
+上一章我们要让抽样点上的其他码元尾巴不来添乱；这章先问已知孤立波形在噪声中怎么读得最清楚。两个目标可同时满足，但不是同一件事。这里统一取实基带信号和双边噪声功率谱；理想实白噪声的双边
+PSD 是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N_0/2</annotation></semantics></math>。遇到复数频谱保留共轭，不能因为时域信号是实数便省略频域共轭。</p>
+<h2 id="匹配滤波器让指定时刻的输出信噪比最大">6.1
+匹配滤波器：让指定时刻的输出信噪比最大</h2>
+<h3
+id="一个小模型为什么缩放没用方向才有用">一个小模型：为什么缩放没用，方向才有用？</h3>
+<p>两格观测可写成向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐫</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf r=(r_1,r_2)</annotation></semantics></math>，已知信号方向
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐬</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf s=(1,-1)</annotation></semantics></math>。想留一个数，就挑权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐪</mi><annotation encoding="application/x-tex">\mathbf q</annotation></semantics></math>，算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐪</mi><mo>⋅</mo><mi>𝐫</mi></mrow><annotation encoding="application/x-tex">\mathbf q\cdot\mathbf r</annotation></semantics></math>。如果两格噪声彼此独立、同方差，那么权重长度越大，输出噪声方差越大；把权重全放大十倍，信号样值也只放大十倍，信噪比原封不动。因此比较不同权重时，可以把向量长度固定，只转方向。沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐬</mi><annotation encoding="application/x-tex">\mathbf s</annotation></semantics></math>
+时投影最大；沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>
+时，信号投影恰好为零。</p>
+<p>连续时间只是把点乘改成积分。同一件事有两种接法：</p>
+<ul>
+<li>如果允许直接乘模板再积分，模板就用原来的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(u)</annotation></semantics></math>。</li>
+<li>如果要用普通线性时不变滤波器（LTI）做卷积，反转并平移模板，使滤波器到判决时刻看到的恰好还是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(u)</annotation></semantics></math>。</li>
+</ul>
+<h3 id="导出核而不是背翻过来">导出核，而不是背“翻过来”</h3>
+<p>令已知实波形
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math>
+的能量为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>s</mi></msub><mo>=</mo><mo>∫</mo><msup><mi>s</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">E_s=\int s^2(u)\,du</annotation></semantics></math>，噪声是零均值平稳白噪声，接收
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(t)=s(t)+n(t)</annotation></semantics></math>。设计滤波器
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>，在指定时刻
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math>
+取样。信号输出的值是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_s(t_0)=\int s(u)h(t_0-u)\,du.
+</annotation></semantics></math></p>
+<p>同一时刻的噪声方差是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>o</mi><mn>2</mn></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\sigma_o^2=(N_0/2)\int |h(u)|^2\,du</annotation></semantics></math>。可以这样理解：白噪声各方向等强，滤波输出只取模板方向这一次投影；模板能量决定留下多少噪声。严格地，用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S_o(f)=(N_0/2)|H(f)|^2</annotation></semantics></math>
+积分再套 Parseval，得到相同结论。</p>
+<p>柯西–施瓦茨不等式告诉你，两个函数积分内积的平方至多是两者能量乘积：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>∫</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><msub><mi>E</mi><mi>s</mi></msub><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left|\int s(u)h(t_0-u)\,du\right|^2
+    \le E_s\int |h(u)|^2\,du.
+</annotation></semantics></math></p>
+<p>这里
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t_0-u)</annotation></semantics></math>
+的能量与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(u)</annotation></semantics></math>
+相同，因为反转、平移不改变能量。分子除以噪声方差，第二个能量约掉，得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>o</mi><mo>,</mo><mo>max</mo></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>E</mi><mi>s</mi></msub><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\mathrm{SNR}_{o,\max}=2E_s/N_0</annotation></semantics></math>。<strong>取等号的条件就是方向一致。</strong>
+在实信号下令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t_0-u)=K s(u)</annotation></semantics></math>，把变量换回
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+就得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t)=K s(t_0-t)</annotation></semantics></math>。用含共轭的形式统一写成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><msup><mi>s</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><msup><mi>S</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>t</mi><mn>0</mn></msub></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>y</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><msub><mi>E</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h(t)=K s^*(t_0-t),\quad
+H(f)=K S^*(f)e^{-j2\pi f t_0},\quad
+y_s(t_0)=K E_s.
+</annotation></semantics></math></p>
+<p>实信号通常取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K=1</annotation></semantics></math>；改成任意非零实常数，噪声方差乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">|K|^2</annotation></semantics></math>，信噪比不变。但<strong>信号样值的符号和门限</strong>要跟着变。这里的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>s</mi></msub><annotation encoding="application/x-tex">E_s</annotation></semantics></math>
+是能量，也恰好在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K=1</annotation></semantics></math>
+的那个时刻等于输出值；分子却是输出值的平方
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>E</mi><mi>s</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">E_s^2</annotation></semantics></math>，不能直接拿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>s</mi></msub><annotation encoding="application/x-tex">E_s</annotation></semantics></math>
+当分子，也不能拿输入平均功率代替。</p>
+<p><strong>反转从哪里来？</strong> 卷积自己已有一个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">t_0-u</annotation></semantics></math>。如果模板
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+直接原样等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>，抽样时把开头和结尾错配；先反转一次，就把这次错配抵消了。实矩形恰巧前后对称，看不出这个错误，所以最好再练一次不对称波形。</p>
+<h3 id="例-1一段高一段低写核并算信噪比">例
+1：一段高、一段低，写核并算信噪比</h3>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,1)</annotation></semantics></math>
+为 2，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[1,2)</annotation></semantics></math>
+为 1，其余为零（时间以秒计）；在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t_0=2</annotation></semantics></math>
+判决。匹配核在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,1)</annotation></semantics></math>
+为 1，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[1,2)</annotation></semantics></math>
+为 2，首尾调换。抽样时核又反过来对齐输入，因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>⋅</mo><mn>1</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>5</mn><mo>=</mo><msub><mi>E</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_s(2)=2^2\cdot1+1^2\cdot1=5=E_s.
+</annotation></semantics></math></p>
+<p>取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">N_0/2=0.5</annotation></semantics></math>，输出噪声方差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>⋅</mo><mn>5</mn><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">0.5\cdot 5=2.5</annotation></semantics></math>，SNR
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mn>2.5</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">25/2.5=10</annotation></semantics></math>。若把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+误写成原波形，某个乘积会由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\cdot2</annotation></semantics></math>
+变成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\cdot1</annotation></semantics></math>；另一个也变成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\cdot2</annotation></semantics></math>，抽样值变
+4，噪声方差却还是 2.5。SNR 降到 6.4，是原来的
+64%。错的是形状方向，不是增益小了。</p>
+<p><strong>因果边界。</strong> 若波形支持在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,T]</annotation></semantics></math>，选择
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t_0=T</annotation></semantics></math>，核也支持在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,T]</annotation></semantics></math>，可以实时实现。若把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math>
+改到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+之前、还要求用全波形，会得到负时间非零的核；在那个时刻尚未收到的后半段不能凭空参与。只用已收到的部分重做匹配是可以的，但性能上限用可观测那段的能量。这个题和“保留老滤波器只是抽早了”是两种情形，不要混算。</p>
+<h2 id="从矩形到有符号拼图写出全过程而非只报峰值">6.2
+从矩形到有符号拼图：写出全过程而非只报峰值</h2>
+<p>选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t_0=T</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K=1</annotation></semantics></math>
+后，到任意时刻
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+的无噪声输出是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>s</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_s(t)=R_s(t-T),\qquad R_s(\tau)=\int s(u)s^*(u-\tau)\,du .
+</annotation></semantics></math></p>
+<p>将波形的一份复制品平移
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>，只累积两份都有值的重叠区。对于实波形，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_s(\tau)=R_s(-\tau)</annotation></semantics></math>；共轭形式对复波形一般仅满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>R</mi><mi>s</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_s(-\tau)=R_s^*(\tau)</annotation></semantics></math>。柯西不等式保住的是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">|R_s(\tau)|\le R_s(0)=E_s</annotation></semantics></math>，不是“每一点都为正”。</p>
+<h3 id="例-2画三角形并看掉半格有多贵">例
+2：画三角形，并看掉半格有多贵</h3>
+<p>取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">s(t)=A</annotation></semantics></math>
+于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">0\le t&lt;T</annotation></semantics></math>，窗外为零。两矩形先相见、逐渐完全重合、再逐渐分开。卷积只须数相交宽度：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>t</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>A</mi><mn>2</mn></msup><mi>t</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>A</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>T</mi><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>T</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>t</mi><mo>&gt;</mo><mn>2</mn><mi>T</mi><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+y_s(t)=
+\begin{cases}
+0,&amp;t&lt;0,\\
+A^2t,&amp;0\le t\le T,\\
+A^2(2T-t),&amp;T&lt;t\le 2T,\\
+0,&amp;t&gt;2T.
+\end{cases}
+</annotation></semantics></math></p>
+<p>以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>T</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">A=2,T=3\,\mathrm{ms}</annotation></semantics></math>
+为例，峰值是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.012</mn><annotation encoding="application/x-tex">0.012</annotation></semantics></math>（以此幅度和时间单位算的能量数值）。晚
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">0.75\,\mathrm{ms}</annotation></semantics></math>
+取样，仍重叠
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.25</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">2.25\,\mathrm{ms}</annotation></semantics></math>，样值是峰值的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.75</mn><annotation encoding="application/x-tex">0.75</annotation></semantics></math>
+倍，SNR 是最佳的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.75</mn><mn>2</mn></msup><mo>=</mo><mn>0.5625</mn></mrow><annotation encoding="application/x-tex">0.75^2=0.5625</annotation></semantics></math>
+倍，约损失
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.50</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">2.50\,\mathrm{dB}</annotation></semantics></math>。这里假设输入噪声一直存在且平稳，固定
+LTI
+滤波后各时刻方差相同；若噪声也被有限窗口切断，就不能直接拿这一比值。</p>
+<h3
+id="双相矩形把重叠多少改成同号减异号">双相矩形：把“重叠多少”改成“同号减异号”</h3>
+<p>考虑前半
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">+A</annotation></semantics></math>、后半
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">-A</annotation></semantics></math>
+的波形。首尾互换后核是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-s(t)</annotation></semantics></math>。但
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(T-u)</annotation></semantics></math>
+恰是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(u)</annotation></semantics></math>，所以抽样值依然是正的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">A^2T</annotation></semantics></math>，不是负数。</p>
+<p>记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">d=|t-T|/T</annotation></semantics></math>。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d\le1/2</annotation></semantics></math>，同号重叠长
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mn>2</mn><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">T-2dT</annotation></semantics></math>，异号重叠长
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dT</annotation></semantics></math>；在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/2\le d\le1</annotation></semantics></math>，只有异号重叠，其长
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">T-dT</annotation></semantics></math>。所以归一化输出在三段分别是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">1-3d</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d-1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">d=1/3</annotation></semantics></math>
+就过零，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d=1/2</annotation></semantics></math>
+是负的半峰值。它和同幅同窗的普通矩形具有相同能量、最佳 SNR
+相同，<strong>却不能称作相同接收波形</strong>：普通矩形无负旁瓣，双相矩形的平均值为零，噪声经它滤波后的频谱形状也不同。</p>
+<p><strong>和作业 6-5 对接。</strong> 求完整
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(f)</annotation></semantics></math>，可先分两段算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>j</mi><mi>π</mi><mi>f</mi><mi>T</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(f)=A(1-e^{-j\pi fT})^2/(j2\pi f)</annotation></semantics></math>，再用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>−</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">H=-S</annotation></semantics></math>，其中直流按极限为零。求噪声
+PSD 时写
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(N_0/2)|H(f)|^2</annotation></semantics></math>，相位被抵消；求确定性信号输出频谱写
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">S(f)H(f)=|S(f)|^2e^{-j2\pi fT}</annotation></semantics></math>，相位<strong>保留</strong>，它表示输出自相关峰移到了
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。</p>
+<h3
+id="正弦窗只错一点时间也可能把符号读反">正弦窗：只错一点时间，也可能把符号读反</h3>
+<p>作业 6-4 是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(t)=a\sin(\omega t)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\omega=2\pi n/T</annotation></semantics></math>，窗内有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个整周期。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\delta=|t-T|</annotation></semantics></math>，用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mi>x</mi><mo>sin</mo><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sin x\sin y=[\cos(x-y)-\cos(x+y)]/2</annotation></semantics></math>，把重叠积分拆成一个常量及一个高频项：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>a</mi><mn>2</mn></msup><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>ω</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>δ</mi><mo>≤</mo><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_s(t)=\frac{a^2}{2}\left[(T-\delta)\cos(\omega\delta)
+                     +\frac{\sin(\omega\delta)}{\omega}\right],
+\qquad 0\le\delta\le T.
+</annotation></semantics></math></p>
+<p>窗外无重叠；加号是<strong>整周期正弦</strong>两端积分的结果，不能把余弦窗的结果抄过来。四分之一载波周期处，第一项消失，第二项仍有贡献；把整个输出当作
+0
+只能作高周期数近似。提前半个载波周期，第一项变负而第二项为零，输出会反号。有时此处的样值绝对值仍不小，<strong>平方得到的大
+SNR 不保证用原门限方向还能正确判符号</strong>。定时小误差须和载波周期
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">T/n</annotation></semantics></math>
+比，不能只说“小于码元周期”。</p>
+<p><strong>不用记全部画法。</strong>
+开始前找支持区，做两项检查：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t=T</annotation></semantics></math>
+应回到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>s</mi></msub><annotation encoding="application/x-tex">E_s</annotation></semantics></math>，重叠刚结束处应回到
+0。对实信号还应关于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+对称。若这三项不对，先查卷积时延、重叠长度和翻号。</p>
+<h2 id="相关接收只有在判决时刻才等于匹配滤波输出">6.3
+相关接收：只有在判决时刻，才等于匹配滤波输出</h2>
+<p>相关器把接收值乘上模板后累加，给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>s</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+z=\int_0^T r(u)s^*(u)\,du.
+</annotation></semantics></math></p>
+<p>匹配滤波器到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t_0=T</annotation></semantics></math>
+时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>s</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(T-u)=s^*(u)</annotation></semantics></math>，正好给同一个积分。相关器如果显示从
+0 积分到当前时刻的过程，其中的模板通常固定且观测窗逐步拉长；MF
+如果显示全曲线，则是模板不断滑动。两条过程曲线不必一样，只承诺约定判决时刻的数一样。</p>
+<h3
+id="如果有两个候选波形究竟应该匹配谁">如果有两个候选波形，究竟应该匹配谁？</h3>
+<p>知道可能发送的是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>0</mn></msub><annotation encoding="application/x-tex">s_0</annotation></semantics></math>
+或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>，不代表知道哪一个真正发送了。在等先验、实
+AWGN 下，两者的匹配得分分别是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mo>∫</mo><mi>r</mi><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i=\int r s_i</annotation></semantics></math>；选择
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">z_i-E_i/2</annotation></semantics></math>
+较大者，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mo>∫</mo><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">E_i=\int s_i^2</annotation></semantics></math>。理由是：离哪个候选更近，比较两段平方距离即可，展开
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>r</mi><mo>−</mo><msub><mi>s</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|r-s_i\|^2</annotation></semantics></math>
+时相同的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>r</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|r\|^2</annotation></semantics></math>
+消掉（可先在有限维信号子空间写，避免把理想白噪声当有限能量曲线）。因此也可只做一个<strong>差模板</strong>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mo>∫</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msub><mi>s</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mi>d</mi><mi>u</mi><mspace width="1.0em"></mspace><msubsup><mo>≷</mo><mn>0</mn><mn>1</mn></msubsup><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mn>1</mn></msub><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+z_1-z_0=\int r(u)\bigl[s_1(u)-s_0(u)\bigr]du
+\quad \mathop{\gtrless}_{0}^{1}\quad (E_1-E_0)/2.
+</annotation></semantics></math></p>
+<p>这说明“一支就够不够”要问它匹配的是哪支：<strong>一支差模板可以，两候选一般只保留
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>
+的一支则不行。</strong>
+候选等能量时门限为零；若先验不同（或题目给不同判错代价），判决规则见下一章，不照抄零门限。</p>
+<p><strong>例 3：用 2 格看出丢失的信息。</strong>
+坐标已用两个单位能量、彼此正交的时段模板建立。候选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_0=(2,0)</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_1=(0,2)</annotation></semantics></math>
+等能量。观测
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.8</mn><mo>,</mo><mn>1.0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=(1.8,1.0)</annotation></semantics></math>
+时完整比较得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>3.6</mn><mo>,</mo><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">z_0=3.6,z_1=2.0</annotation></semantics></math>，选
+0；观测
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.2</mn><mo>,</mo><mn>1.0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=(0.2,1.0)</annotation></semantics></math>，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0.4</mn><mo>,</mo><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">z_0=0.4,z_1=2.0</annotation></semantics></math>，选
+1。两次
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mn>1</mn></msub><annotation encoding="application/x-tex">z_1</annotation></semantics></math>
+完全相同，一支
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>
+相关器无法区分。差模板
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-2,2)</annotation></semantics></math>
+却能给两个不同的正负号。如果候选改成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><msub><mi>s</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">s_0=-s_1</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><msub><mi>z</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">z_0=-z_1</annotation></semantics></math>，由于差模板与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>
+共线，一支
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>
+也够用，这才是例外的原因。</p>
+<h2 id="两路噪声相关不相关要看两路用的模板">6.4
+两路噪声相关不相关，要看两路用的模板</h2>
+<p>若两支实模板
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s_i,s_j</annotation></semantics></math>
+都看同一段白噪声，噪声输出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mo>∫</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>s</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">n_i=\int n(t)s_i(t)\,dt</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>,</mo><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msub><mi>N</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo stretchy="false" form="prefix">⟨</mo><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{Cov}(n_i,n_j)=\frac{N_0}{2}\langle s_i,s_j\rangle.
+</annotation></semantics></math></p>
+<p>把期望展开为双重积分，白噪声自相关
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(N_0/2)\delta(t-u)</annotation></semantics></math>
+会把两个时间变量锁到同一时刻。由此得到三件事：</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i=j</annotation></semantics></math>
+时回到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>E</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">(N_0/2)E_i</annotation></semantics></math>，把方差公式当作检查。</li>
+<li>模板正交 ⇒
+协方差零；联合高斯时，才可进一步说独立。白而非高斯只给二阶性质，不能这样推独立。</li>
+<li>比较两路得分时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>n</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><mo>Cov</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Var}(n_1-n_0)=\sigma_1^2+\sigma_0^2-2\operatorname{Cov}(n_1,n_0)</annotation></semantics></math>，也正好等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(N_0/2)\|s_1-s_0\|^2</annotation></semantics></math>。</li>
+</ol>
+<p><strong>小算例。</strong> 两模板在一对正交单位能量基下分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_0=(1,1)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_1=(1,2)</annotation></semantics></math>。设每一基坐标噪声方差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu=N_0/2</annotation></semantics></math>。则两路方差是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ν</mi><mo>,</mo><mn>5</mn><mi>ν</mi></mrow><annotation encoding="application/x-tex">2\nu,5\nu</annotation></semantics></math>，协方差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>ν</mi></mrow><annotation encoding="application/x-tex">3\nu</annotation></semantics></math>，差值方差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ν</mi><mo>+</mo><mn>5</mn><mi>ν</mi><mo>−</mo><mn>6</mn><mi>ν</mi><mo>=</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">2\nu+5\nu-6\nu=\nu</annotation></semantics></math>，不是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>ν</mi></mrow><annotation encoding="application/x-tex">7\nu</annotation></semantics></math>。它们共用的第一坐标，做差时就被精确抵消。</p>
+<p><strong>和第五章的接口。</strong>
+这一条件也适用于同一匹配滤波器在两个时刻的噪声样值：模板是两个互相平移的核，相关性由核的自相关决定；不能因为原噪声是白的，就说滤波后的每个样值仍独立。对发端根升余弦脉冲，若信道平坦且收端恰好匹配，综合响应是升余弦，在整数码元抽样点消掉
+ISI；这时白高斯噪声经过收滤波的码元间抽样也因相关为零而独立。随便换一个脉冲就不一定满足这两个偶合条件。</p>
+<h2 id="有色噪声与模板失配什么时候该少听一部分">6.5
+有色噪声与模板失配：什么时候该少听一部分？</h2>
+<h3
+id="有色噪声不是信号波形变了而是某些方向更吵">有色噪声不是信号波形变了，而是某些方向更吵</h3>
+<p>若输入噪声在频率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+处的双边功率谱为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_n(f)</annotation></semantics></math>，输出噪声方差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msub><mi>S</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\int |H(f)|^2 S_n(f)\,df</annotation></semantics></math>，信号样值仍是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>t</mi><mn>0</mn></msub></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\int S(f) H(f)e^{j2\pi f t_0}\,df</annotation></semantics></math>。像上一节那样用柯西，只是这次先把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>S</mi><mi>n</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{S_n}</annotation></semantics></math>
+放进滤波器那一项，另一项除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>S</mi><mi>n</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{S_n}</annotation></semantics></math>。取等的滤波器及最大值为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><mfrac><mrow><msup><mi>S</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>t</mi><mn>0</mn></msub></mrow></msup></mrow><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>max</mo></msub><mo>=</mo><mo>∫</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mrow><msub><mi>S</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_{\mathrm{opt}}(f)=K\frac{S^*(f)e^{-j2\pi f t_0}}{S_n(f)},\qquad
+\mathrm{SNR}_{\max}=\int\frac{|S(f)|^2}{S_n(f)}\,df .
+</annotation></semantics></math></p>
+<p>为什么不是除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>S</mi><mi>n</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{S_n}</annotation></semantics></math>？想象两步做：先用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(f)</annotation></semantics></math>
+白化，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>W</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>S</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">|W|^2=1/S_n</annotation></semantics></math>，信号此时已经变成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">WS</annotation></semantics></math>；再匹配<strong>白化后的信号</strong>，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>W</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msup><mi>S</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">W(WS)^*=|W|^2 S^*</annotation></semantics></math>，两次开方合成一次除以
+PSD。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+若恒等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N_0/2</annotation></semantics></math>，积分立即回到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>E</mi><mi>s</mi></msub><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2E_s/N_0</annotation></semantics></math>，这是最便宜的代数检查。频域公式要求信号所在频带内
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_n&gt;0</annotation></semantics></math>、所需积分有限，且理想滤波可实现或近似；谱零点和延时约束要单独处理。</p>
+<p><strong>例 4：多给安静方向权重。</strong> 在两个正交坐标上，信号都为
+1，噪声方差分别为 1 和 9，噪声不相关。若直接加，样值 2、噪声方差 10，SNR
+为 0.4。最优选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1/9)</annotation></semantics></math>，信号值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">10/9</annotation></semantics></math>、噪声方差也是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">10/9</annotation></semantics></math>，SNR
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">10/9</annotation></semantics></math>。若彻底丢掉吵的方向，只获
+SNR 1。最优不是“不听”，而是给额外信息恰当的权重。</p>
+<h3 id="模板失配丢的是角度不是增益">模板失配：丢的是角度，不是增益</h3>
+<p>固定白噪声，把滤波器等效为用错了模板
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>，输出信噪比相对最佳值为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>max</mo></msub></mfrac><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>s</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="false" form="postfix">∥</mo><mi>s</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\mathrm{SNR}(q)}{\mathrm{SNR}_{\max}}
+   =\frac{|\langle s,q\rangle|^2}{\|s\|^2\|q\|^2}.
+</annotation></semantics></math></p>
+<p>实向量情形，这是夹角余弦的平方。模板若仅仅放大，角度不变；模板若时延、载波相位或形状偏了，角度变，调大任何增益都不能追回损失。若实模板恰好翻成反方向，该比例仍为
+1，但判决方向要随之翻转。做题时先辨清问的是<strong>功率
+SNR</strong>还是<strong>门限能否判对</strong>。</p>
+<h2 id="习题">习题</h2>
+<p>先做
+1、2、4；不会就回到标注的那一节。用计算器可核验小数，但先把模型和公式写出来。</p>
+<ol type="1">
+<li><strong>反转，还是原样？（6.1）</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,1)</annotation></semantics></math>
+为 3，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[1,2)</annotation></semantics></math>
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>，其他为零；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t_0=2</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N_0/2=2</annotation></semantics></math>。写匹配核，以及时刻
+2 的信号样值、噪声方差和 SNR。如果误取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">h=s</annotation></semantics></math>，仍在
+2 取样，四个量里哪些变了？输出符号怎样？</li>
+<li><strong>提前取还是改设计？（6.2）</strong> 宽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">T=4\,\mathrm{ms}</annotation></semantics></math>、幅为
+2 的矩形，固定使用针对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t_0=T</annotation></semantics></math>
+的匹配滤波器，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">3\,\mathrm{ms}</annotation></semantics></math>
+提前读出。算样值、SNR 相对最佳的比例。另有一台接收机确定只能等到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">3\,\mathrm{ms}</annotation></semantics></math>，换成对前三毫秒匹配的因果滤波器，SNR
+相对使用四毫秒的理论最佳值是多少？</li>
+<li><strong>双相一格（6.2）</strong> 前半
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">+A</annotation></semantics></math>
+后半
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">-A</annotation></semantics></math>
+的一个码元，匹配抽样点为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn><mi>T</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">t=3T/4</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn><mi>T</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=3T/2</annotation></semantics></math>
+的输出相对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>s</mi></msub><annotation encoding="application/x-tex">E_s</annotation></semantics></math>
+的比例，解释为什么两个结果不同号。若观察
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>T</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3T/2</annotation></semantics></math>
+的信噪比，相对最佳是多少倍？</li>
+<li><strong>一支差模板（6.3）</strong>
+两个正交单位能量时段构成坐标系，候选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_0=(1,0)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_1=(0,2)</annotation></semantics></math>，先验相同。写出判决用的差模板和门限。对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>,</mo><mn>0.7</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=(0.1,0.7)</annotation></semantics></math>
+作判决；解释为什么直接选相关分数较高者会给不同结论。</li>
+<li><strong>相关噪声（6.4）</strong>
+在相同的坐标系中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_0=(1,2)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_1=(2,1)</annotation></semantics></math>，基噪声彼此独立且每维方差为
+0.25。求两路方差、协方差及差值方差；再用差模板的能量复核。</li>
+<li><strong>颜色何时值得管（6.5）</strong>
+两个互不重叠子带中，信号能量各为 2 和 4，噪声 PSD 分别为 1 和
+4（均为双边积分时采用的同一约定）。求普通匹配滤波和最优加权滤波的最大采样时刻
+SNR；为什么能量更多的那带却不该给更高的相对增益？</li>
+<li><strong>定时和正负号（6.2）</strong> 矩形窗包含整数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=4</annotation></semantics></math>
+个正弦周期。对固定匹配滤波器，提前四分之一和半个载波周期，分别求有符号归一化输出。若判决门限是零，哪个结果有明显翻号风险？指出精确作答时最容易漏的一项。</li>
+<li><strong>两章接起来（综合）</strong> 发送端采用单位能量脉冲
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(t)</annotation></semantics></math>，信道平坦、接收端只匹配
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(t)</annotation></semantics></math>。说出“对孤立脉冲
+SNR 最优”和“对所有码元无
+ISI”各自依赖的条件。给一个孤立脉冲最优但整串仍有 ISI
+的例子，指出一个能同时满足的工程选型。</li>
+</ol>
+<p><strong>闭卷过关。</strong> 在纸上只画三个框：接收波形 → 模板投影 →
+一次判决。分别说明这三件事：为什么模板要匹配，为什么卷积的核看上去倒着放，为什么有两个候选时有时要用差模板。之后再做本班作业里的有色噪声推导与
+6-4、6-5，不用从试卷猜考纲。</p>
+<div class="answer-jump"><a href="../comms-06-answers/">第6章独立习题解析</a>　<a href="../communication-later/">回四章目录</a></div></article></main><footer>通信原理 EST3306-02 · 期末自学补充，不替代本学期考试公告。</footer></body></html>

@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第9章　信息论与差错控制编码</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理第6–9章</a><a href="/communication-textbook/unit-05.html">第5章原版</a></nav><main id="main"><article><h1 id="第9章-信息论与差错控制编码">第9章　信息论与差错控制编码</h1><p class="subtle"><a href="source.md" download>下载 Markdown</a></p><details class="toc" open><summary>本页目录</summary><ul><li><a href="#熵要数的是平均消掉多少不确定性">9.1
+熵：要数的是平均消掉多少不确定性</a></li><li><a href="#条件熵互信息容量同一道题为什么有三个答案">9.2
+条件熵、互信息、容量：同一道题为什么有三个答案</a></li><li><a href="#汉明距离把纠几位画成球">9.3 汉明距离：把“纠几位”画成球</a></li><li><a href="#线性分组码生成矩阵造码字校验矩阵筛合法字">9.4
+线性分组码：生成矩阵造码字，校验矩阵筛合法字</a></li><li><a href="#综合症与汉明码每一位错都有自己的列">9.5
+综合症与汉明码：每一位错都有自己的列</a></li><li><a href="#循环码与-crc余数为什么可以变成校验位">9.6 循环码与
+CRC：余数为什么可以变成校验位</a></li><li><a href="#卷积码与交织一项制造关联一项拆散突发错">9.7
+卷积码与交织：一项制造关联，一项拆散突发错</a></li><li><a href="#习题原创">习题（原创）</a></li><li><a href="#课程依据">课程依据</a></li></ul></details>
+<p>第8章解决“收到一段波形，这一位最可能是什么”。现在假设判决器真的把 1
+判成了
+0，还能补救吗？能，但发送端得先规定什么是合法答案。<strong>信息论告诉我们一条信道能可靠送多少信息；编码告诉我们怎样设计合法答案，让犯错之后还有机会找回来。</strong></p>
+<h2 id="熵要数的是平均消掉多少不确定性">9.1
+熵：要数的是平均消掉多少不确定性</h2>
+<p>甲永远发 0，接收前就知道答案，收到也没有新信息。乙公平地发 0 或
+1，揭晓一次消掉一个二选一，规定为 1
+bit。为什么用对数？两个独立的二选一同时发生，联合概率从一半乘到四分之一，但信息量应从
+1 加到 2。把概率的乘法变成信息的加法，就是用对数的理由。
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mi>x</mi></munder><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>log</mo><mn>2</mn></msub><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(X)=-\sum_x p(x)\log_2 p(x).
+</annotation></semantics></math> 注意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mo>log</mo><mn>2</mn></msub><mi>p</mi></mrow><annotation encoding="application/x-tex">-\log_2 p</annotation></semantics></math>
+是<strong>某个结果</strong>的信息量；熵是按概率加权的平均值。底数为 2
+时单位是 bit，约定概率为零的项贡献 0。二元情况记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>p</mi><msub><mo>log</mo><mn>2</mn></msub><mi>p</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)</annotation></semantics></math>。</p>
+<p><strong>带做。</strong> 0 的概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>、1
+的概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>。罕见的
+1 一旦出现给 2 bit，常见的 0 给
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.415</mn></mrow><annotation encoding="application/x-tex">\log_2(4/3)\approx0.415</annotation></semantics></math>
+bit。平均是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mo>×</mo><mn>0.415</mn><mo>+</mo><mn>0.25</mn><mo>×</mo><mn>2</mn><mo>≈</mo><mn>0.811</mn></mrow><annotation encoding="application/x-tex">0.75\times0.415+0.25\times2\approx0.811</annotation></semantics></math>
+bit，不是两项平均，也不是直接加起来。验证：把概率推到 0 或
+1，熵应归零；推到各半则回到 1。</p>
+<h2 id="条件熵互信息容量同一道题为什么有三个答案">9.2
+条件熵、互信息、容量：同一道题为什么有三个答案</h2>
+<p><strong>条件熵</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(X|Y)</annotation></semantics></math>：看到输出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+后，对输入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+还剩多少不确定性，按不同输出的概率取平均。<strong>互信息</strong>是揭晓输出帮你消掉的那部分：
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I(X;Y)=H(X)-H(X|Y)=H(Y)-H(Y|X).
+</annotation></semantics></math>
+右边第二式也好想：输出看起来有许多变化，先扣掉即使已知输入仍会发生的变化，才是输出携带的输入信息。</p>
+<p><strong>带做：二元对称信道（BSC）。</strong> 输入等概，每位独立以概率
+0.1 翻转。当收到 0，有“发 0 未翻”或“发 1 后翻”两种来源，联合概率分别
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">0.5\times0.9=0.45</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">0.5\times0.1=0.05</annotation></semantics></math>。条件化是用各自除以总和
+0.50，得到后验
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9</mn><annotation encoding="application/x-tex">0.9</annotation></semantics></math>
+对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>。收到
+1 的情况对称。因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.469</mn></mrow><annotation encoding="application/x-tex">H(X|Y)=H_2(0.1)\approx0.469</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H(X)=1</annotation></semantics></math>，互信息约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.531</mn><annotation encoding="application/x-tex">0.531</annotation></semantics></math>
+bit/次。</p>
+<p><strong>为什么这个数也碰巧是容量？</strong>
+容量是把输入分布也当作可调参数，求最大互信息。BSC
+给定输入后，剩下的随机性永远是翻不翻，所以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(Y|X)=H_2(p)</annotation></semantics></math>
+固定；二元输出熵最多 1，而等概输入让输出也等概。因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>H</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=1-H_2(p)</annotation></semantics></math>。若输入明显偏向
+0，先算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">P(Y=1)=P(X=1)(1-p)+P(X=0)p</annotation></semantics></math>，再算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>，别把偏置输入的互信息当容量。边界自检：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math>
+无错，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>
+完全猜不出；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>
+每次都反转，反回来仍知道原比特。</p>
+<p><strong>换模型再选式。</strong> 带限 AWGN 连续信道题用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>B</mi><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>S</mi><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=B\log_2(1+S/N)</annotation></semantics></math>，单位
+bit/s；BSC 是
+bit/次。例：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">B=4</annotation></semantics></math>
+kHz，SNR 为 10 dB，先还原线性功率比 10，再算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4000</mn><msub><mo>log</mo><mn>2</mn></msub><mn>11</mn><mo>≈</mo><mn>13.84</mn></mrow><annotation encoding="application/x-tex">4000\log_2 11\approx13.84</annotation></semantics></math>
+kbit/s。容量说的是满足模型假设、低于这个速率时存在足够长的合适编码让误差任意小，不是说任意短码都会零错。</p>
+<h2 id="汉明距离把纠几位画成球">9.3 汉明距离：把“纠几位”画成球</h2>
+<p><strong>汉明距离</strong>就是两串同位置有几位不同；二进制可异或后数
+1。若只让
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>000</mn><annotation encoding="application/x-tex">000</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>
+合法，收到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>010</mn><annotation encoding="application/x-tex">010</annotation></semantics></math>，到前者走
+1 步、到后者走 2 步，判
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>000</mn><annotation encoding="application/x-tex">000</annotation></semantics></math>。若发
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>000</mn><annotation encoding="application/x-tex">000</annotation></semantics></math>
+却两位翻成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>110</mn><annotation encoding="application/x-tex">110</annotation></semantics></math>，最近的就变成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>
+了。这说明保证纠错靠合法字之间的距离，不是靠判决器“更聪明”。</p>
+<p>最小码距
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mo>min</mo></msub><annotation encoding="application/x-tex">d_{\min}</annotation></semantics></math>
+是不同合法码字之间最短的距离。要纠
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+位，每个合法字周围的半径
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+球不能相交；否则有个接收串离两个都不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>，由三角不等式两码字间最多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2t</annotation></semantics></math>。所以需
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>&lt;</mo><msub><mi>d</mi><mo>min</mo></msub></mrow><annotation encoding="application/x-tex">2t&lt;d_{\min}</annotation></semantics></math>，保证纠错半径
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mo>min</mo></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor(d_{\min}-1)/2\rfloor</annotation></semantics></math>。只检不纠时，少于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mo>min</mo></msub><annotation encoding="application/x-tex">d_{\min}</annotation></semantics></math>
+位的错误不会把合法字变成另一合法字，因此保证检
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>min</mo></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d_{\min}-1</annotation></semantics></math>
+位。</p>
+<p><strong>题目同时提出纠错和检错时。</strong> 若要纠至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+位，并且总共至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+位（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s\ge t</annotation></semantics></math>）的错误不误纠成别的合法字，需
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>min</mo></msub><mo>≥</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d_{\min}\ge s+t+1</annotation></semantics></math>。理由：接收串离真码字最多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>，于是离任意其他码字至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>min</mo></msub><mo>−</mo><mi>s</mi><mo>&gt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">d_{\min}-s&gt;t</annotation></semantics></math>。不能把“纠一”和“只检二”简单读成某个自动译码器在两错时一定会报警。</p>
+<h2 id="线性分组码生成矩阵造码字校验矩阵筛合法字">9.4
+线性分组码：生成矩阵造码字，校验矩阵筛合法字</h2>
+<p>所有运算在模 2
+域，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1+1=0</annotation></semantics></math>。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+位消息行向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k\times n</annotation></semantics></math>
+生成矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>u</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">c=uG</annotation></semantics></math>。校验是让
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">(n-k)\times n</annotation></semantics></math>
+矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+左乘列向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mi>T</mi></msup><annotation encoding="application/x-tex">c^T</annotation></semantics></math>。要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><msup><mi>H</mi><mi>T</mi></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">GH^T=0</annotation></semantics></math>，即每一行生成码字都是合法的。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>I</mi><mi>k</mi></msub><mo>∣</mo><mi>P</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G=[I_k\mid P]</annotation></semantics></math>，可取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>P</mi><mi>T</mi></msup><mo>∣</mo><msub><mi>I</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">H=[P^T\mid I_{n-k}]</annotation></semantics></math>，因为两个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+异或为零。</p>
+<p><strong>带做：两位消息加偶校验。</strong>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G=\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\end{bmatrix},\qquad
+H=\begin{bmatrix}1&amp;1&amp;1\end{bmatrix}.
+</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+只选第一行得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>101</mn><annotation encoding="application/x-tex">101</annotation></semantics></math>；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math>
+选两行异或得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>110</mn><annotation encoding="application/x-tex">110</annotation></semantics></math>。四个码字
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>000</mn><mo>,</mo><mn>101</mn><mo>,</mo><mn>011</mn><mo>,</mo><mn>110</mn></mrow><annotation encoding="application/x-tex">000,101,011,110</annotation></semantics></math>
+中三个非零字重量都是 2，所以最小码距为
+2。为什么只看非零码字？两合法字的异或仍是码字，而异或重量就是这对的距离。接收
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+时校验为 1，知道出错；但可能是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>000</mn><annotation encoding="application/x-tex">000</annotation></semantics></math>
+首位翻了，也可能是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>101</mn><annotation encoding="application/x-tex">101</annotation></semantics></math>
+尾位翻了，不能定位。<strong>发现错误和找到错误是两回事。</strong></p>
+<h2 id="综合症与汉明码每一位错都有自己的列">9.5
+综合症与汉明码：每一位错都有自己的列</h2>
+<p><strong>综合症</strong>（也叫伴随式）是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>H</mi><msup><mi>r</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">s=Hr^T</annotation></semantics></math>。若收到的串
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">r=c+e</annotation></semantics></math>，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>H</mi><msup><mi>c</mi><mi>T</mi></msup><mo>+</mo><mi>H</mi><msup><mi>e</mi><mi>T</mi></msup><mo>=</mo><mi>H</mi><msup><mi>e</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">s=Hc^T+He^T=He^T</annotation></semantics></math>，原码字被校验消掉了。只有第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+位错时，多出来的恰好是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+的第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+列；要区分任意一位错和无错，列就必须既非零又互不相同。三行的非零列有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2^3-1=7</annotation></semantics></math>
+种，够七个位置。</p>
+<p><strong>带做：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7,4)</annotation></semantics></math>
+汉明码。</strong> 令列从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>001</mn><annotation encoding="application/x-tex">001</annotation></semantics></math>
+到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>，三行按
+4、2、1 的权值读。校验放位置 1、2、4，数据
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,0,1,1</annotation></semantics></math>
+放 3、5、6、7。1 组检查 1、3、5、7，已知数据异或是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⊕</mo><mn>0</mn><mo>⊕</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1\oplus0\oplus1=0</annotation></semantics></math>，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_1=0</annotation></semantics></math>。2
+组检查 2、3、6、7，已有三位 1 同组，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_2=1</annotation></semantics></math>。4
+组检查 4、5、6、7，已有两位 1，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>4</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_4=0</annotation></semantics></math>。由此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0110011</mn></mrow><annotation encoding="application/x-tex">c=0110011</annotation></semantics></math>。若收到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0110111</mn><annotation encoding="application/x-tex">0110111</annotation></semantics></math>，4
+组、1 组报错，2 组没报错，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>101</mn><mn>2</mn></msub><annotation encoding="application/x-tex">101_2</annotation></semantics></math>。在<strong>单错</strong>假设下翻第
+5 位，再抽 3、5、6、7，恢复
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011</mn><annotation encoding="application/x-tex">1011</annotation></semantics></math>。</p>
+<p><strong>变条件。</strong> 若真实翻了 1 和 2，综合症变成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>001</mn><mo>⊕</mo><mn>010</mn><mo>=</mo><mn>011</mn></mrow><annotation encoding="application/x-tex">001\oplus010=011</annotation></semantics></math>，自动翻某个“第
+3 位”反倒会误纠。另一类常见问题是题目的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+列没按二进制位置排：这时必须对照题目的矩阵找那一列，不能直接读二进制数字。</p>
+<h2 id="循环码与-crc余数为什么可以变成校验位">9.6 循环码与
+CRC：余数为什么可以变成校验位</h2>
+<p>把比特从高次到低次读成多项式，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1101</mn><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1101=x^3+x^2+1</annotation></semantics></math>；左移三位等价于乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>3</mn></msup><annotation encoding="application/x-tex">x^3</annotation></semantics></math>。给定次数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+的生成多项式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math>，先将消息补
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+个零，模 2 除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math>
+得余数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+添进末尾就可整除：若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>r</mi></msup><mi>m</mi><mo>=</mo><mi>q</mi><mi>g</mi><mo>+</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">x^rm=qg+R</annotation></semantics></math>，再加一次
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>，异或就消去两个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>。循环分组码的码字还有循环移位性质；不能把随意选的
+CRC 教学帧当成任意固定长度的循环分组码。</p>
+<p><strong>带做。</strong> 消息
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1101</mn><annotation encoding="application/x-tex">1101</annotation></semantics></math>，生成比特
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011</mn><annotation encoding="application/x-tex">1011</annotation></semantics></math>。补零为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1101000</mn><annotation encoding="application/x-tex">1101000</annotation></semantics></math>。把除式最高位对齐当前最高
+1，再每步异或：</p>
+<pre><code>1101000 XOR 1011000 = 0110000
+0110000 XOR 0101100 = 0011100
+0011100 XOR 0010110 = 0001010
+0001010 XOR 0001011 = 0000001</code></pre>
+<p>余数要补成 3 位，故添
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>001</mn><annotation encoding="application/x-tex">001</annotation></semantics></math>，发送
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1101001</mn><annotation encoding="application/x-tex">1101001</annotation></semantics></math>。若接收端余数不为零，说明检测到错误；若为零，只说明通过。原码字整除，若<strong>错误图样本身也是生成式的倍数</strong>，两者相加仍然整除，CRC
+就可能漏检。此处采用课堂的直接多项式约定；实际协议还可能有位序、寄存器初值等规则。</p>
+<h2 id="卷积码与交织一项制造关联一项拆散突发错">9.7
+卷积码与交织：一项制造关联，一项拆散突发错</h2>
+<p><strong>卷积码</strong>让当前输出也依赖过去。取生成向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>101</mn><annotation encoding="application/x-tex">101</annotation></semantics></math>，令当前输入为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>k</mi></msub><annotation encoding="application/x-tex">u_k</annotation></semantics></math>，过去两拍为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">u_{k-1},u_{k-2}</annotation></semantics></math>：
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mn>1</mn><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>k</mi></msub><mo>⊕</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mrow><mn>2</mn><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>k</mi></msub><mo>⊕</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v_{1,k}=u_k\oplus u_{k-1}\oplus u_{k-2},\qquad
+v_{2,k}=u_k\oplus u_{k-2}.
+</annotation></semantics></math> 从零态输入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,0,1</annotation></semantics></math>，三个窗口依次
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>010</mn><mo>,</mo><mn>101</mn></mrow><annotation encoding="application/x-tex">100,010,101</annotation></semantics></math>，按生成式异或得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>00</mn></mrow><annotation encoding="application/x-tex">11,10,00</annotation></semantics></math>。若还要用两个零冲回零态，会多发
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">10,11</annotation></semantics></math>。每拍输入
+1 位输出 2 位，名义码率是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>；这次只有
+3 位是真信息却送了 10 位，有效码率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">3/10</annotation></semantics></math>。<strong>格图支路</strong>计算的是该转移的预期输出和实际收到的两位相差几个（硬判决）。<strong>维特比的核心</strong>：两条走到同一状态的候选，未来可选续路完全相同，因此只有累计代价更小的那条值得保留。写题另外核对码率、起止状态和度量约定；软判决不要照搬只比
+0/1 的距离。</p>
+<p><strong>交织</strong>不加冗余，也不消除错误，改变的是错误在各码字里的位置。例如
+A、B、C 三个码字各能纠一位，可逐列传 A1 B1 C1 A2 B2 C2……。若 C1、A2、B2
+连着都错，解交织后每个码字各承担一个，仍可纠。连续四个错可能有两个落同一码字，便不再保证。要付出的代价是缓冲和额外延时。</p>
+<h2 id="习题原创">习题（原创）</h2>
+<ol type="1">
+<li>输入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">P(X=1)=1/4</annotation></semantics></math>，BSC
+的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">p=0.1</annotation></semantics></math>。求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(Y=1)</annotation></semantics></math>、实际互信息和容量，并解释差异。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>min</mo></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d_{\min}=5</annotation></semantics></math>
+的码分别保证纠几位、检几位？若希望纠一位、且总共至多三处错时不误纠成别的合法字，够不够？</li>
+<li>本章偶校验
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+下编码
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>01</mn><annotation encoding="application/x-tex">01</annotation></semantics></math>；收到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>
+时判断能否唯一纠错。</li>
+<li>本章汉明码收到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0010011</mn><annotation encoding="application/x-tex">0010011</annotation></semantics></math>，按单错模型还原码字、提取数据。若实际翻了第
+1、2 位，会出现什么假象？</li>
+<li>生成式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1011</mn><annotation encoding="application/x-tex">1011</annotation></semantics></math>，消息
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1010</mn><annotation encoding="application/x-tex">1010</annotation></semantics></math>。求
+CRC 余数和发送串；构造一个能漏检的七位错误图样。</li>
+<li>卷积编码仍用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>111</mn><mo>,</mo><mn>101</mn></mrow><annotation encoding="application/x-tex">111,101</annotation></semantics></math>，初态为零，输入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>110</mn><annotation encoding="application/x-tex">110</annotation></semantics></math>
+再补两个零。写每对输出和两种码率。三行交织遇到连续四错还能保证全纠吗？</li>
+</ol>
+<p><a href="../comms-09-answers/">做完后看第9章独立解析</a></p>
+<h2 id="课程依据">课程依据</h2>
+<p>章节主线对照 <a
+href="https://tavis-jiang.github.io/communication-textbook/unit-09.html">EST3306-02
+现有第9章</a>：条件熵与容量、码距、线性分组码、综合症、循环码、卷积与交织。可另用<a
+href="https://tavis-jiang.github.io/communication-textbook/exam.html">往年卷索引</a>查题型，不将历史原卷当作本学期考纲。上文习题为原创，未重新取得本章完整录播和官方原卷答案。</p>
+<div class="answer-jump"><a href="../comms-09-answers/">第9章独立习题解析</a>　<a href="../communication-later/">回四章目录</a></div></article></main><footer>通信原理 EST3306-02 · 期末自学补充，不替代本学期考试公告。</footer></body></html>

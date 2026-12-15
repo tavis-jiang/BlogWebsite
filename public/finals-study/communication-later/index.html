@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通信原理 · 第6–9章自学教材</title><link rel="stylesheet" href="../site.css"><style>.math.display{display:block;max-width:100%;overflow-x:auto;padding:.25em 0} math{font-size:1.08em} p,li{overflow-wrap:break-word}.math.inline{overflow-wrap:normal} pre code{white-space:pre}</style></head><body><nav aria-label="站点导航"><a href="../">期末复习书架</a><a href="../communication-later/">通信原理第6–9章</a><a href="/communication-textbook/unit-05.html">第5章原版</a></nav><main id="main"><article><h1 id="通信原理-第69章自学教材">通信原理 · 第6–9章自学教材</h1><p class="subtle"><a href="source.md" download>下载 Markdown</a></p>
+<p><strong>先从第6章起步。</strong>
+第5章把问题拆成“脉冲叠在一起时，怎样把一个码元读准”。接下来四章分别回答：第6章把已知波形从噪声里读出来；第7章决定这个读数该判成哪一个符号；第8章把这一整套判断搬到载波上；第9章用跨多个比特的校验来发现和修复错误。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>入口</th>
+<th>看完应能做什么</th>
+<th>独立答案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../comms-06/">第6章：匹配滤波与相关接收</a></td>
+<td>给定模板和抽样时刻，能从卷积写到相关，分清指定滤波器和最优滤波器</td>
+<td><a href="../comms-06-answers/">第6章解析</a></td>
+</tr>
+<tr class="even">
+<td><a href="../comms-07/">第7章：最佳判决与误码率</a></td>
+<td>先看先验和条件密度，再选判决区域，最后分清虚警、漏判与平均错率</td>
+<td><a href="../comms-07-answers/">第7章解析</a></td>
+</tr>
+<tr class="odd">
+<td><a href="../comms-08/">第8章：数字调制与同步</a></td>
+<td>从波形画到星座和判决边界，知道能量口径和同步误差怎样影响接收</td>
+<td><a href="../comms-08-answers/">第8章解析</a></td>
+</tr>
+<tr class="even">
+<td><a href="../comms-09/">第9章：信息论与差错控制编码</a></td>
+<td>分清容量和实际互信息，能用码距、校验矩阵、CRC 做一遍完整手算</td>
+<td><a href="../comms-09-answers/">第9章解析</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>别急着背公式表。先遮住例题解答，写下“求什么、先算哪一个量”；看完带做以后，再做一个改变条件的变式。第6和第7章连起来看尤其划算：第6章的滤波输出是第7章判决的输入，但“得到好的统计量”和“用正确规则分区”是两个不同环节。</p>
+<h2 id="材料与边界">材料与边界</h2>
+<ul>
+<li><strong>正文范围</strong>：按上海交大 EST3306-02
+已核对的课程版目录与教材章节。这里的第9章是课程版把信息论和差错编码放在一起的编排，不把历史
+12 章导航当成新教材顺序。</li>
+<li><strong>题型和记号</strong>：第6、7章优先对读<a
+href="https://tavis-jiang.github.io/communication-textbook/homework-06.html">本班匹配滤波作业</a>和<a
+href="https://tavis-jiang.github.io/communication-textbook/homework-07.html">本班非高斯判决、单支接收作业</a>。其他章也链接<a
+href="https://tavis-jiang.github.io/communication-textbook/">公开课程版</a>与<a
+href="https://tavis-jiang.github.io/communication-textbook/exam.html">已整理的往年卷解析</a>供追查。后者不是官方答案或本学期考纲。</li>
+<li><strong>录播和讲义</strong>：承接此前已经记录的课上重点，第6、7章尤其注意匹配滤波的取样时刻、先验不等概、给定接收器与最优比较。没有把尚未重新回放的录播或未知的教师勘误补写成“老师说过”。本版原创题与已有作业题型分开说明。</li>
+<li><a
+href="https://tavisj.top/communication-textbook/unit-05.html">第5章正式版保持原样</a>，旧书架和各章原课程版继续可读。本批是针对后四个单元的独立顺读版本。</li>
+</ul>
+</article></main><footer>通信原理 EST3306-02 · 期末自学补充，不替代本学期考试公告。</footer></body></html>
