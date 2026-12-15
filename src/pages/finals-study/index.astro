@@ -1,0 +1,15 @@
+---
+import PageLayout from '@/layouts/BaseLayout.astro'
+import '@/assets/styles/study-board.css'
+import board from '@/generated/study-board.html?raw'
+---
+
+<PageLayout
+  meta={{ title: '学习资料看板', description: 'Tavis 的课程资料看板。按课程寻找正文、题面、专题和下载，显示实际已上线范围。' }}
+  highlightColor='#659EB9'
+>
+  <main lang='zh-CN' class='board-shell mx-auto w-full max-w-4xl pb-16'>
+    <Fragment set:html={board} />
+  </main>
+  <script is:inline src='/finals-study/board.js' defer></script>
+</PageLayout>

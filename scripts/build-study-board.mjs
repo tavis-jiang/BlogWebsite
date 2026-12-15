@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 
 function render(catalog) {
@@ -11,11 +11,11 @@ function render(catalog) {
     (c.links.length?'<ul class="board-links" aria-label="'+e(c.name)+'快捷入口">'+c.links.map(([label,href,kind])=>'<li><a href="'+e(href)+'"><span class="board-link-kind">'+e(kind)+'</span> '+e(label)+'</a></li>').join('')+'</ul>':'')+
     (c.units?'<details class="board-units"><summary>按章节打开</summary><ol>'+c.units.map(([label,href])=>'<li><a href="'+e(href)+'">'+e(label)+'</a></li>').join('')+'</ol></details>':'')+
     '</div><button type="button" class="board-star board-js" aria-pressed="false" data-id="'+e(c.id)+'" data-title="'+e(c.name)+'" aria-label="收藏 '+e(c.name)+'">☆</button></article></li>').join('\n');
-  return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Tavis 的课程资料看板。按课程寻找正文、题面、专题和下载，显示实际已上线范围。"><link rel="canonical" href="https://tavisj.top/finals-study/"><title>学习资料看板 · Tavis</title><link rel="stylesheet" href="/finals-study/board.css"><script src="/finals-study/board.js" defer></script></head><body><a class="board-skip" href="#board-list">跳到课程列表</a><main class="board-shell"><nav class="board-nav"><a href="/">TAVIS</a><a href="/project-gallery/">项目</a></nav><header class="board-hero"><p class="board-kicker">STUDY BOARD</p><h1>学习资料看板</h1><p>点课程名进教材，点下方链接直达章节、题目和下载。看板只整理入口，不缩写正文。</p></header>'+
+  return '<a class="board-skip" href="#board-list">跳到课程列表</a><header class="board-hero"><p class="board-kicker">STUDY BOARD</p><h1>学习资料看板</h1><p>点课程名进教材，点下方链接直达章节、题目和下载。看板只整理入口，不缩写正文。</p></header>'+
   '<div class="board-controls board-js"><div class="board-filters" role="group" aria-label="按资料用途筛选"><button data-filter="all" aria-pressed="true">全部 <span>'+d.length+'</span></button><button data-filter="finals" aria-pressed="false">期末复习 <span>'+d.filter(c=>c.group==='finals').length+'</span></button><button data-filter="long" aria-pressed="false">长期学习 <span>'+d.filter(c=>c.group==='long').length+'</span></button><button data-filter="favorites" aria-pressed="false">已收藏 <span id="board-fav-count">0</span></button></div><label class="board-search" for="board-search"><span>搜索资料</span><input id="board-search" type="search" placeholder="比如：功率谱、采样、最小二乘" autocomplete="off"></label></div>'+
   '<p class="board-status board-js" id="board-status" role="status">显示 '+d.length+' / '+d.length+' 门</p><ul class="board-list" id="board-list" aria-label="课程资料">'+rows+'</ul><div id="board-empty" class="board-empty board-js" hidden><p>没有符合条件的资料。</p><button type="button" id="board-reset">查看全部</button></div>'+
   '<details class="board-coverage"><summary>「已上线」是什么意思？</summary><p>这里记的是现在能打开的章节或课数，不表示老师的课件、录音、题库或期末范围已经收齐。原有正文、插图、题目和下载各留在原处，只有这个入口汇总它们。</p><p>修订先对照原文件，再核对章节、插图、公式、题目和原链接。没有对照过的内容，不标成完整。需要分文件时保留原件，不能用摘要顶替。</p></details>'+
-  '<footer class="board-footer"><span>覆盖核对：<time datetime="'+e(catalog.checked)+'">'+e(catalog.checked)+'</time></span><span class="board-js">★ 收藏只保存在当前浏览器</span></footer></main></body></html>\n';
+  '<footer class="board-footer"><span>覆盖核对：<time datetime="'+e(catalog.checked)+'">'+e(catalog.checked)+'</time></span><span class="board-js">★ 收藏只保存在当前浏览器</span></footer>\n';
 }
 
 const path='public/finals-study/';
@@ -40,7 +40,10 @@ for(const c of catalog.courses){
 }
 for(const id of Object.keys(floor))if(!used.has(id))throw new Error('Missing previously published course: '+id);
 const generated=render(catalog);
-const target=path+'index.html';
-if(process.argv.includes('--write'))writeFileSync(target,generated);
+const target='src/generated/study-board.html';
+if(process.argv.includes('--write')){
+  mkdirSync('src/generated',{recursive:true});
+  writeFileSync(target,generated);
+}
 else if(readFileSync(target,'utf8')!==generated)throw new Error('Study board does not match the catalog. Run npm run study:board -- --write.');
 console.log('Study board verified: '+used.size+' courses; no formerly published course, listed chapters or local resource lost.');

@@ -1,6 +1,6 @@
 # 学习资料看板维护
 
-线上唯一入口是 `/finals-study/`；`/board/` 是旧式路径别名。改条目请编辑 `board-catalog.json`，然后运行 `npm run study:board -- --write`。npm 构建会检查页面与目录一致、已经收录的科目没掉、列出的章数对得上、站内目标文件仍在。
+线上唯一入口是 `/finals-study/`；`/board/` 是旧式路径别名。页面复用网站的 Astro `BaseLayout`、导航、主题与设计变量；看板清单生成正文片段 `src/generated/study-board.html`。改条目请编辑 `board-catalog.json`，然后运行 `npm run study:board -- --write`。npm 构建会检查页面与目录一致、已经收录的科目没掉、列出的章数对得上、站内目标文件仍在。
 
 ## 更新教材，不缩减成摘要
 
