@@ -1,0 +1,263 @@
+{
+  "title": "学习资料看板",
+  "checked": "2026-12-15",
+  "courses": [
+    {
+      "id": "comms",
+      "n": "01",
+      "name": "通信原理",
+      "group": "finals",
+      "count": 9,
+      "unit": "章",
+      "url": "https://tavis-jiang.github.io/communication-textbook/",
+      "desc": "从信号与噪声到数字接收和编码。每章末尾直接做题。",
+      "scope": "第 1–9 章的正文与自测。第 1–7 章有已整理的本班作业题面。",
+      "keywords": "EST3306 数字基带 奈奎斯特 匹配滤波 误码率 PCM 眼图",
+      "links": [
+        [
+          "5.1.2 功率谱",
+          "https://tavis-jiang.github.io/communication-textbook/unit-05.html#power",
+          "专题"
+        ],
+        [
+          "第五章作业",
+          "https://tavis-jiang.github.io/communication-textbook/unit-05.html#coursework",
+          "习题"
+        ],
+        [
+          "第六章匹配滤波",
+          "https://tavis-jiang.github.io/communication-textbook/unit-06.html",
+          "正文"
+        ],
+        [
+          "第五章讲义 ZIP",
+          "https://tavis-jiang.github.io/communication-textbook/chapter5.zip",
+          "下载"
+        ]
+      ],
+      "units": [
+        [
+          "通信系统与性能指标",
+          "https://tavis-jiang.github.io/communication-textbook/unit-01.html"
+        ],
+        [
+          "随机信号与噪声",
+          "https://tavis-jiang.github.io/communication-textbook/unit-02.html"
+        ],
+        [
+          "模拟调制与解调",
+          "https://tavis-jiang.github.io/communication-textbook/unit-03.html"
+        ],
+        [
+          "模拟信号数字化",
+          "https://tavis-jiang.github.io/communication-textbook/unit-04.html"
+        ],
+        [
+          "数字基带传输与均衡",
+          "https://tavis-jiang.github.io/communication-textbook/unit-05.html"
+        ],
+        [
+          "匹配滤波与相关接收",
+          "https://tavis-jiang.github.io/communication-textbook/unit-06.html"
+        ],
+        [
+          "最佳判决与误码率",
+          "https://tavis-jiang.github.io/communication-textbook/unit-07.html"
+        ],
+        [
+          "数字调制与同步",
+          "https://tavis-jiang.github.io/communication-textbook/unit-08.html"
+        ],
+        [
+          "信息论与差错控制编码",
+          "https://tavis-jiang.github.io/communication-textbook/unit-09.html"
+        ]
+      ]
+    },
+    {
+      "id": "micro",
+      "n": "02",
+      "name": "微波技术",
+      "group": "finals",
+      "count": 4,
+      "unit": "单元",
+      "url": "https://tavisj.top/finals-study/microwave.html",
+      "desc": "从传输线到微波网络。第 1 章有逐节讲解和练习。",
+      "scope": "已上线 4 个单元。强化讲解在第 1 章，第 2–4 单元沿用原课程页。",
+      "keywords": "传输线 波长 反射 端接 史密斯 阻抗",
+      "links": [
+        [
+          "第一章逐节讲解",
+          "https://tavisj.top/finals-study/microwave.html",
+          "正文"
+        ],
+        [
+          "第一章练习",
+          "https://tavisj.top/finals-study/microwave-practice.html",
+          "习题"
+        ],
+        [
+          "第二单元起",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-02.html",
+          "正文"
+        ]
+      ],
+      "units": [
+        [
+          "传输线入门（逐节）",
+          "https://tavisj.top/finals-study/microwave.html"
+        ],
+        [
+          "传输线理论与暂态",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-02.html"
+        ],
+        [
+          "第 3 单元",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-03.html"
+        ],
+        [
+          "第 4 单元",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-04.html"
+        ]
+      ]
+    },
+    {
+      "id": "dsp",
+      "n": "03",
+      "name": "数字信号处理",
+      "group": "finals",
+      "count": 8,
+      "unit": "单元",
+      "url": "https://tavisj.top/finals-study/dsp-chapter/",
+      "desc": "离散序列、频域分析和数字滤波。第一章有 30 道互动自测。",
+      "scope": "已上线 8 个单元。第 1 章是逐节讲解加互动自测，后续为已有单元。",
+      "keywords": "DSP DFT FFT Z变换 ROC 采样 数字滤波",
+      "links": [
+        [
+          "第一章与 30 题",
+          "https://tavisj.top/finals-study/dsp-chapter/",
+          "习题"
+        ],
+        [
+          "第二单元起",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-02.html",
+          "正文"
+        ],
+        [
+          "DFT 与 ROC 补充",
+          "https://tavisj.top/finals-study/dsp-first.html",
+          "专题"
+        ]
+      ],
+      "units": [
+        [
+          "第一章导论",
+          "https://tavisj.top/finals-study/dsp-chapter/"
+        ],
+        [
+          "离散时间信号与系统",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-02.html"
+        ],
+        [
+          "第 3 单元",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-03.html"
+        ],
+        [
+          "第 4 单元",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-04.html"
+        ],
+        [
+          "第 5 单元",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-05.html"
+        ],
+        [
+          "第 6 单元",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-06.html"
+        ],
+        [
+          "第 7 单元",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-07.html"
+        ],
+        [
+          "第 8 单元",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-08.html"
+        ]
+      ]
+    },
+    {
+      "id": "hdl",
+      "n": "04",
+      "name": "硬件描述语言",
+      "group": "finals",
+      "count": 8,
+      "unit": "单元",
+      "url": "https://tavis-jiang.github.io/final-review/hdl/",
+      "desc": "从 HDL 基础到时序电路，另有流水线时序练习。",
+      "scope": "公开课程目录列有第 1–8 单元；流水线是补充讲练。",
+      "keywords": "HDL verilog 流水线 时钟 时序",
+      "links": [
+        [
+          "流水线时序讲练",
+          "https://tavisj.top/finals-study/hdl.html",
+          "习题"
+        ]
+      ]
+    },
+    {
+      "id": "ml",
+      "n": "05",
+      "name": "机器学习",
+      "group": "finals",
+      "count": 10,
+      "unit": "课",
+      "url": "https://tavis-jiang.github.io/final-review/ml/",
+      "desc": "按课读讲解、做练习。可从回归和二分类的例子入手。",
+      "scope": "公开目录列有第 1–10 课。",
+      "keywords": "ML 回归 交叉熵 深度学习 聚类 EM",
+      "links": [
+        [
+          "二分类与交叉熵",
+          "https://tavis-jiang.github.io/final-review/ml/03.html",
+          "专题"
+        ],
+        [
+          "第 3 课练习解析",
+          "https://tavis-jiang.github.io/final-review/ml/answers-03.html",
+          "习题"
+        ]
+      ]
+    },
+    {
+      "id": "linear",
+      "n": "06",
+      "name": "线性代数",
+      "group": "long",
+      "count": 43,
+      "unit": "讲",
+      "url": "https://tavis-jiang.github.io/linear-algebra/",
+      "desc": "用几何直觉读矩阵、向量与最小二乘，配独立习题和解析。",
+      "scope": "公开目录从第 1 讲到第 43 讲。",
+      "keywords": "linear matrix 矩阵 几何 特征值 最小二乘 43",
+      "links": [
+        [
+          "第 43 讲：最小二乘",
+          "https://tavis-jiang.github.io/linear-algebra/ch43/lecture.html",
+          "正文"
+        ]
+      ]
+    },
+    {
+      "id": "engram",
+      "n": "07",
+      "name": "Engram",
+      "group": "long",
+      "count": 6,
+      "unit": "章",
+      "url": "https://tavis-jiang.github.io/engram/",
+      "desc": "从方法直觉到可运行的 CPU 小实验。",
+      "scope": "公开目录列有第 1–6 章。",
+      "keywords": "CPU 大模型 参数记忆 ngram lab 实验",
+      "links": []
+    }
+  ]
+}

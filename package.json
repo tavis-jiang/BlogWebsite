@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "dev:check": "astro check --watch & astro dev",
+    "prebuild": "node scripts/build-study-board.mjs",
+    "study:board": "node scripts/build-study-board.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "sync": "astro sync",
