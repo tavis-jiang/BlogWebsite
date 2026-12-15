@@ -1,10 +1,11 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 // The rendered Study board already uses BaseLayout. Borrow its exact site shell
 // after Astro builds so static .html paths and relative reader URLs stay intact.
-export function wrapStudyReader(shell, source, pathname) {
+export function wrapStudyReader(shell, source, pathname, versions = {}) {
   const head = source.match(/<head>([\s\S]*?)<\/head>/i)?.[1]
   const body = source.match(/<body(?:\s[^>]*)?>([\s\S]*?)<\/body>/i)?.[1]
   const title = head?.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim().replace(/\s+/g, ' ')
@@ -21,7 +22,9 @@ export function wrapStudyReader(shell, source, pathname) {
         // reader-theme.css now supplies equivalent rules inside .study-reader.
         return ''
       }
-      return tag.replace(/href="(?:\.\.\/|\.\/)?site\.css(?:\?[^"]*)?"/, 'href="/finals-study/reader-theme.css"')
+      return tag
+        .replace(/href="(?:\.\.\/|\.\/)?site\.css(?:\?[^"]*)?"/, 'href="/finals-study/reader-theme.css' + (versions.reader || '') + '"')
+        .replace('href="assets/dsp01.css"', 'href="assets/dsp01.css' + (versions.dsp || '') + '"')
     })
     .join('')
   if (!readerHead.includes('/finals-study/reader-theme.css')) {
@@ -34,7 +37,11 @@ export function wrapStudyReader(shell, source, pathname) {
   const main = /<main\b[^>]*class="[^"]*\bboard-shell\b[^"]*"[^>]*>[\s\S]*?<\/main>/
   if (!main.test(shell)) throw new Error('Board shell no longer contains the expected slot')
 
+  const articleGradient = 'hsl(var(--primary) / var(--un-text-opacity))'
   const wrapped = shell
+    .replace(/<div\b[^>]*\bid="highlight-gradient"[^>]*>/, tag =>
+      tag.replace(/style="[^"]*"/, 'style="background-image:linear-gradient(' + articleGradient +
+        ',transparent); --highlightColor: ' + articleGradient + ';"'))
     .replace(main, () => '<div class="study-reader" lang="zh-CN" data-study-theme="tavis-shared">' + body + '</div>')
     .replace(/<script\b[^>]*src="\/finals-study\/board\.js"[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<title>[\s\S]*?<\/title>/i, () => '<title>' + fullTitle + '</title>')
@@ -63,13 +70,15 @@ function* htmlFiles(root) {
 export function wrapStudyDirectory(dist = 'dist') {
   const root = join(dist, 'finals-study')
   const shell = readFileSync(join(root, 'index.html'), 'utf8')
+  const v = file => '?v=' + createHash('sha256').update(readFileSync(join(root, file))).digest('hex').slice(0, 12)
+  const versions = { reader: v('reader-theme.css'), dsp: v('dsp-chapter/assets/dsp01.css') }
   const touched = new Set()
   for (const file of htmlFiles(root)) {
     const source = readFileSync(file, 'utf8')
     if (!/<link\b[^>]*href="(?:\.\.\/|\.\/)?site\.css(?:\?[^"]*)?"/i.test(source)) continue
     // Includes historical answers, but leaves forwards and the board unchanged.
     const path = relative(dist, file).split(sep).join('/').replace(/\/index\.html$/, '/')
-    writeFileSync(file, wrapStudyReader(shell, source, '/' + path))
+    writeFileSync(file, wrapStudyReader(shell, source, '/' + path, versions))
     touched.add(path)
   }
   for (const path of ['finals-study/microwave.html', 'finals-study/microwave-practice.html',

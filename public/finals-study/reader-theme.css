@@ -11,12 +11,12 @@
   --study-tint:hsl(var(--muted));
   --study-ring:hsl(var(--ring));
   position:relative;
-  max-width:56rem;
+  max-width:47.5rem;
   margin-inline:auto;
   padding-bottom:3rem;
   min-width:0;
   color:var(--study-ink);
-  line-height:1.78;
+  line-height:1.5;
   overflow-wrap:anywhere;
 }
 .study-reader > nav {
@@ -28,14 +28,18 @@
 .study-reader :is(a,summary,button,input,select):focus-visible {
   outline:2px solid var(--study-ring); outline-offset:3px;
 }
-.study-reader :is(h1,h2,h3,h4) { line-height:1.32; font-weight:600; text-wrap:pretty }
-.study-reader h1 { font-size:clamp(1.85rem,4.5vw,2.6rem); margin:0 0 1rem }
-.study-reader h2 { font-size:clamp(1.32rem,3.5vw,1.65rem); margin:2.5rem 0 .65rem }
-.study-reader h3 { font-size:1.13rem; margin:1.75rem 0 .6rem }
-.study-reader h4 { font-size:1.025rem; margin:1.35rem 0 .5rem }
+.study-reader :is(h1,h2,h3,h4) { text-wrap:pretty }
+.study-reader h1 { font-size:1.875rem; line-height:2.25rem; font-weight:500; margin:0 0 .5rem }
+.study-reader h2 { font-size:1.5rem; line-height:2rem; font-weight:700; margin:3rem 0 1.5rem }
+.study-reader h3 { font-size:1.25rem; line-height:2rem; font-weight:600; margin:2rem 0 .75rem }
+.study-reader h4 { font-size:1rem; line-height:1.5rem; font-weight:600; margin:1.5rem 0 .5rem }
 .study-reader :is(h1,h2,h3,h4,[id]) { scroll-margin-top:6rem }
-.study-reader article { min-width:0; max-width:100% }
-.study-reader p { margin:.9rem 0 }
+.study-reader article { min-width:0; max-width:100%; color:var(--study-muted) }
+.study-reader article strong,
+.study-reader article :is(h1,h2,h3,h4) { color:var(--study-ink) }
+.study-reader article a { color:var(--study-ink); font-weight:500 }
+.study-reader article a:hover { color:var(--study-accent) }
+.study-reader p { margin:1.25rem 0 }
 .study-reader :is(article ul, article ol) { padding-inline-start:1.55rem; margin:.8rem 0 }
 .study-reader article ul { list-style:disc }
 .study-reader article ol { list-style:decimal }
@@ -54,8 +58,8 @@
   background:var(--study-tint); color:var(--study-muted);
 }
 .study-reader blockquote {
-  border-inline-start:3px solid var(--study-accent); padding:.1rem 1rem;
-  margin:1.3rem 0; background:var(--study-tint);
+  border-inline-start:3px solid var(--study-line); padding:.08rem 1rem;
+  margin:1.6rem 0; background:transparent; font-style:italic; font-weight:500;
 }
 .study-reader .toc { margin:1rem 0 1.75rem }
 .study-reader .toc ul { list-style:none; padding-inline-start:.25rem }
@@ -89,8 +93,10 @@
 .study-reader dialog { color:var(--study-ink); background:var(--study-panel); border:1px solid var(--study-line) }
 .study-reader .dsp-question { min-width:0 }
 .study-reader .dsp-question :is(input,select) { max-width:100% }
-@media(max-width:530px) {
-  .study-reader { line-height:1.72 }
+@media(max-width:639px) {
+  .study-reader h1 { font-size:1.5rem; line-height:2rem }
+  .study-reader h2 { font-size:1.25rem; line-height:1.75rem; margin:2.25rem 0 1rem }
+  .study-reader h3 { font-size:1.125rem; line-height:1.75rem; margin-top:1.5rem }
   .study-reader > nav { margin-bottom:1.1rem; gap:.2rem .7rem }
   .study-reader :is(.card,details) { padding:.8rem }
 }

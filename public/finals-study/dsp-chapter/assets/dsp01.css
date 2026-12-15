@@ -1,10 +1,6 @@
 .study-reader{--tint:color-mix(in srgb,var(--study-accent) 7%,var(--study-panel));--warm:#a83d14}
 html.dark .study-reader{--warm:#ffb695}
 .study-reader main{overflow-wrap:anywhere}
-.study-reader main h2{margin-top:2.7em;padding-top:1.2em;line-height:1.5}
-.study-reader main h3{margin:1.8em 0 .6em;line-height:1.65;color:var(--study-accent)}
-.study-reader main strong{font-weight:650}
-.study-reader main blockquote{margin:1.4em 0;border-inline-start:3px solid var(--study-accent);padding:.1em 1.15em;background:var(--tint)}
 .study-reader main th,.study-reader main td{min-width:4.4em}
 .study-reader main figure{margin:1.7em 0}
 .study-reader main figure img{display:block;width:100%;border-radius:10px;border:1px solid var(--study-line);cursor:zoom-in}
@@ -12,6 +8,7 @@ html.dark .study-reader{--warm:#ffb695}
 .study-reader figcaption{margin:.65em auto;text-align:center;max-width:95%}
 .study-reader main :focus-visible{outline:3px solid var(--study-accent);outline-offset:3px}
 .study-reader .dsp-lead,.study-reader .dsp-lab,.study-reader .dsp-review{border:1px solid var(--study-line);border-radius:12px;padding:1.2em 1.35em;background:var(--tint);margin:1.5em 0}
+.study-reader .dsp-lead { background:var(--study-tint) }
 .study-reader .dsp-lead p:first-child,.study-reader .dsp-lab p:first-child,.study-reader .dsp-review p{margin:0}
 .study-reader .dsp-lead p:last-child{margin:0;font-size:.93em;display:flex;gap:.45em;flex-wrap:wrap}
 .study-reader .dsp-number,.study-reader .dsp-review p{font-weight:650;letter-spacing:.04em;color:var(--study-accent)}
@@ -58,7 +55,6 @@ html.dark .study-reader{--warm:#ffb695}
 .study-reader .dsp-answer:target,.study-reader .dsp-question:target{border-color:var(--study-accent)}
 @media(max-width:760px){
   .study-reader .dsp-lead,.study-reader .dsp-review,.study-reader .dsp-lab,.study-reader .dsp-question{padding:1em}
-  .study-reader main h2{font-size:1.25em}
   .study-reader main .katex:not(.katex-display .katex){overflow-wrap:normal}
   .study-reader main th,.study-reader main td{padding:.55em .6em}
   .study-reader main pre{padding:12px}
