@@ -1,0 +1,101 @@
+/*
+ * Local readers use the shared Astro ThemeProvider and app.css color variables.
+ * These rules apply to reader content only; the real site chrome stays unstyled.
+ */
+.study-reader {
+  --study-panel:hsl(var(--background));
+  --study-ink:hsl(var(--foreground));
+  --study-muted:hsl(var(--muted-foreground));
+  --study-accent:hsl(var(--primary));
+  --study-line:hsl(var(--border));
+  --study-tint:hsl(var(--muted));
+  --study-ring:hsl(var(--ring));
+  position:relative;
+  max-width:56rem;
+  margin-inline:auto;
+  padding-bottom:3rem;
+  min-width:0;
+  color:var(--study-ink);
+  line-height:1.78;
+  overflow-wrap:anywhere;
+}
+.study-reader > nav {
+  display:flex; flex-wrap:wrap; gap:.45rem 1rem; font-size:.875rem;
+  border-bottom:1px solid var(--study-line); padding-bottom:.8rem; margin-bottom:1.45rem;
+}
+.study-reader a { color:var(--study-accent); text-decoration:underline; text-underline-offset:.2em }
+.study-reader a:hover { text-decoration-thickness:2px }
+.study-reader :is(a,summary,button,input,select):focus-visible {
+  outline:2px solid var(--study-ring); outline-offset:3px;
+}
+.study-reader :is(h1,h2,h3,h4) { line-height:1.32; font-weight:600; text-wrap:pretty }
+.study-reader h1 { font-size:clamp(1.85rem,4.5vw,2.6rem); margin:0 0 1rem }
+.study-reader h2 { font-size:clamp(1.32rem,3.5vw,1.65rem); margin:2.5rem 0 .65rem }
+.study-reader h3 { font-size:1.13rem; margin:1.75rem 0 .6rem }
+.study-reader h4 { font-size:1.025rem; margin:1.35rem 0 .5rem }
+.study-reader :is(h1,h2,h3,h4,[id]) { scroll-margin-top:6rem }
+.study-reader article { min-width:0; max-width:100% }
+.study-reader p { margin:.9rem 0 }
+.study-reader :is(article ul, article ol) { padding-inline-start:1.55rem; margin:.8rem 0 }
+.study-reader article ul { list-style:disc }
+.study-reader article ol { list-style:decimal }
+.study-reader article li { margin:.25rem 0 }
+.study-reader .hero,.study-reader .card,.study-reader details {
+  background:var(--study-panel); border:1px solid var(--study-line);
+  border-radius:var(--radius); padding:1rem 1.15rem;
+}
+.study-reader .hero,.study-reader .answer-jump { background:var(--study-tint) }
+.study-reader .hero { padding:clamp(1rem,4vw,2rem) }
+.study-reader .kicker,.study-reader .subtle,.study-reader figcaption { color:var(--study-muted) }
+.study-reader .kicker { margin:0 0 .45rem; font-size:.875rem; font-weight:500; letter-spacing:.06em }
+.study-reader .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem }
+.study-reader .tag {
+  display:inline-block; font-size:.81rem; font-weight:600; padding:0 .45rem; border-radius:.3rem;
+  background:var(--study-tint); color:var(--study-muted);
+}
+.study-reader blockquote {
+  border-inline-start:3px solid var(--study-accent); padding:.1rem 1rem;
+  margin:1.3rem 0; background:var(--study-tint);
+}
+.study-reader .toc { margin:1rem 0 1.75rem }
+.study-reader .toc ul { list-style:none; padding-inline-start:.25rem }
+.study-reader .toc .minor { padding-inline-start:1rem }
+.study-reader summary { font-weight:650; cursor:pointer }
+.study-reader :is(.math-scroll,.table-scroll,pre,.math.display) { max-width:100%; overflow:auto }
+.study-reader .math.display { display:block; padding:.2rem 0 }
+.study-reader :is(.inline-math,article p>.katex,article li>.katex) {
+  display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle;
+}
+.study-reader .math.inline { overflow-wrap:normal }
+.study-reader .math-scroll .katex-display { text-align:left; overflow:visible; padding:.15rem .2rem }
+.study-reader .katex-display>.katex { text-align:left }
+.study-reader .katex-display { max-width:100%; overflow-x:auto; overflow-y:hidden }
+.study-reader .katex .katex-mathml { clip-path:inset(50%) }
+.study-reader table { border-collapse:collapse; width:max-content; max-width:100%; font-size:.92em }
+.study-reader :is(td,th) { border:1px solid var(--study-line); padding:.4rem .55rem; text-align:left; vertical-align:top }
+.study-reader thead { background:var(--study-tint) }
+.study-reader img { display:block; max-width:100%; height:auto; margin:1rem auto; border-radius:var(--radius) }
+.study-reader pre { background:var(--study-tint); border-radius:var(--radius); padding:.85rem; white-space:pre }
+.study-reader :not(pre)>code { white-space:normal; overflow-wrap:anywhere }
+.study-reader > footer {
+  border-top:1px solid var(--study-line); margin-top:1.65rem; padding-top:1rem;
+  color:var(--study-muted); font-size:.875rem;
+}
+.study-reader .answer-jump { margin:.9rem 0; padding:.6rem .9rem; border-radius:var(--radius) }
+.study-reader :is(input:not([type=radio]),select,button) {
+  color:var(--study-ink); border:1px solid var(--study-line); border-radius:var(--radius);
+}
+.study-reader button { cursor:pointer; padding:.35em .65em; background:var(--study-panel) }
+.study-reader dialog { color:var(--study-ink); background:var(--study-panel); border:1px solid var(--study-line) }
+.study-reader .dsp-question { min-width:0 }
+.study-reader .dsp-question :is(input,select) { max-width:100% }
+@media(max-width:530px) {
+  .study-reader { line-height:1.72 }
+  .study-reader > nav { margin-bottom:1.1rem; gap:.2rem .7rem }
+  .study-reader :is(.card,details) { padding:.8rem }
+}
+@media print {
+  body:has(.study-reader) header-component,
+  body:has(.study-reader) #highlight-gradient,
+  body:has(.study-reader) #main-container > footer { display:none!important }
+}

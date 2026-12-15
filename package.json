@@ -8,6 +8,7 @@
     "prebuild": "node scripts/build-study-board.mjs",
     "study:board": "node scripts/build-study-board.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/wrap-study-readers.mjs",
     "preview": "astro preview",
     "sync": "astro sync",
     "check": "astro check",
