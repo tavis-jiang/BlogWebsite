@@ -20,7 +20,7 @@ function render(catalog) {
 
 const path='public/finals-study/';
 const catalog=JSON.parse(readFileSync(path+'board-catalog.json','utf8'));
-const floor={comms:9,micro:4,dsp:8,hdl:8,ml:10,linear:43,engram:6};
+const floor={comms:9,micro:6,dsp:8,hdl:8,ml:10,linear:43,engram:6};
 const origins=new Set(['https://tavisj.top','https://tavis-jiang.github.io']);
 const used=new Set();
 for(const c of catalog.courses){

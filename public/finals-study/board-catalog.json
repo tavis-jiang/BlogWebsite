@@ -12,7 +12,7 @@
       "url": "https://tavis-jiang.github.io/communication-textbook/",
       "desc": "从信号与噪声到数字接收和编码。每章末尾直接做题。",
       "scope": "第 1–9 章的正文与自测。第 1–7 章有已整理的本班作业题面。",
-      "keywords": "EST3306 数字基带 奈奎斯特 匹配滤波 误码率 PCM 眼图",
+      "keywords": "EST3306 数字基带 奈奎斯特 匹配滤波 误码率 PCM 眼图 同步 Viterbi 维特比",
       "links": [
         [
           "5.1.2 功率谱",
@@ -33,6 +33,16 @@
           "第五章讲义 ZIP",
           "https://tavis-jiang.github.io/communication-textbook/chapter5.zip",
           "下载"
+        ],
+        [
+          "第八章接收端排查",
+          "https://tavis-jiang.github.io/communication-textbook/unit-08.html#diagnose-rx",
+          "算例"
+        ],
+        [
+          "第九章逐拍译码",
+          "https://tavis-jiang.github.io/communication-textbook/unit-09.html#viterbi-walk",
+          "算例"
         ]
       ],
       "units": [
@@ -79,12 +89,12 @@
       "n": "02",
       "name": "微波技术",
       "group": "finals",
-      "count": 4,
+      "count": 6,
       "unit": "单元",
       "url": "https://tavisj.top/finals-study/microwave.html",
-      "desc": "从传输线到微波网络。第 1 章有逐节讲解和练习。",
-      "scope": "已上线 4 个单元。强化讲解在第 1 章，第 2–4 单元沿用原课程页。",
-      "keywords": "传输线 波长 反射 端接 史密斯 阻抗",
+      "desc": "从传输线、波导与微波网络，学到阻抗匹配和谐振器。",
+      "scope": "第 1–6 单元；新增 Smith 图、支节匹配、加载 Q 和腔体模式的算例。",
+      "keywords": "传输线 波长 反射 端接 史密斯 阻抗 谐振器 RLC 四分之一波长 支节 Q",
       "links": [
         [
           "第一章逐节讲解",
@@ -100,6 +110,16 @@
           "第二单元起",
           "https://tavis-jiang.github.io/microwave-textbook/unit-02.html",
           "正文"
+        ],
+        [
+          "第五章阻抗匹配",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-05.html#stub",
+          "正文"
+        ],
+        [
+          "第六章谐振器",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-06.html#loaded-q",
+          "正文"
         ]
       ],
       "units": [
@@ -112,12 +132,20 @@
           "https://tavis-jiang.github.io/microwave-textbook/unit-02.html"
         ],
         [
-          "第 3 单元",
+          "传输线与波导",
           "https://tavis-jiang.github.io/microwave-textbook/unit-03.html"
         ],
         [
-          "第 4 单元",
+          "微波网络与串扰",
           "https://tavis-jiang.github.io/microwave-textbook/unit-04.html"
+        ],
+        [
+          "阻抗匹配与调谐",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-05.html"
+        ],
+        [
+          "微波谐振器",
+          "https://tavis-jiang.github.io/microwave-textbook/unit-06.html"
         ]
       ]
     },
@@ -130,7 +158,7 @@
       "unit": "单元",
       "url": "https://tavisj.top/finals-study/dsp-chapter/",
       "desc": "离散序列、频域分析和数字滤波。第一章有 30 道互动自测。",
-      "scope": "已上线 8 个单元。第 1 章是逐节讲解加互动自测，后续为已有单元。",
+      "scope": "第 1 章有逐节讲解和互动自测；后续单元补入变采样、线性相位、滤波设计与卷积例题。",
       "keywords": "DSP DFT FFT Z变换 ROC 采样 数字滤波",
       "links": [
         [
@@ -147,6 +175,16 @@
           "DFT 与 ROC 补充",
           "https://tavisj.top/finals-study/dsp-first.html",
           "专题"
+        ],
+        [
+          "3/4 倍变采样",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-04.html#worked-rate-three-four",
+          "算例"
+        ],
+        [
+          "三类卷积",
+          "https://tavis-jiang.github.io/dsp-textbook/unit-08.html#worked-dft-three-convolutions",
+          "算例"
         ]
       ],
       "units": [
