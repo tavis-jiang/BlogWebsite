@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { pairStudySolutions } from './pair-study-solutions.mjs'
 
 // The rendered Study board already uses BaseLayout. Borrow its exact site shell
 // after Astro builds so static .html paths and relative reader URLs stay intact.
@@ -70,6 +71,7 @@ function* htmlFiles(root) {
 export function wrapStudyDirectory(dist = 'dist') {
   const root = join(dist, 'finals-study')
   const shell = readFileSync(join(root, 'index.html'), 'utf8')
+  pairStudySolutions(root)
   const v = file => '?v=' + createHash('sha256').update(readFileSync(join(root, file))).digest('hex').slice(0, 12)
   const versions = { reader: v('reader-theme.css'), dsp: v('dsp-chapter/assets/dsp01.css') }
   const touched = new Set()
