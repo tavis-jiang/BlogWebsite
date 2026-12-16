@@ -123,3 +123,8 @@
 
 /* Keep the shared blue hue, but give small light-mode controls enough contrast. */
 html:not(.dark) .study-reader { --study-accent:color-mix(in srgb,hsl(var(--primary)) 72%,hsl(var(--foreground))); }
+
+.study-reader .exercise-source{font-size:.875rem;color:hsl(var(--muted-foreground))}
+.study-reader .exercise-question-context{margin:.65rem 0}
+.study-reader .exercise-question-context summary{color:hsl(var(--primary));cursor:pointer}
+.study-reader .exercise-question-context img{display:block;max-width:100%;height:auto}

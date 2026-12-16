@@ -26,6 +26,8 @@ export function pairStudySolutions(root) {
         return '<li>' + q + box(answers[i++]) + '</li>'
       }) + after)
     require(i === answers.length, `${i} questions vs ${answers.length} answers`)
+    require(paired.replace(/\n<details class="exercise-solution">[\s\S]*?<\/details>\n/g, '') === html,
+      'answer pairing changed the exercise list')
     return paired
   }
   const jump = (html, target, label) => one(html,
@@ -47,7 +49,16 @@ export function pairStudySolutions(root) {
     require(answers.length === count, file + ' changed answer count')
     const after = one(before, new RegExp(`(<h2 class="marker" id="sec-${sec}">[^<]+</h2>)(.*?</ol>)`, 'gs'),
       (_, heading, list) => heading + pairList(list, answers, 'ol')).replace('再到下一节对答案', '再展开每题下面的解析')
-    total += verify(file, before, jump(after, 'sec-' + sec, '回到习题（解析就在每题下方）'), count)
+
+    const notes = {
+      dsp: '以下 5 题为本站自编训练，不是课堂作业或原卷题面。',
+      'dsp-first': '以下 3 题为本站自编训练，不是课堂作业或原卷题面。',
+      'microwave-practice': '以下 9 题是本站跨章自编练习，从传输线到方向耦合器，不是第一章原题或课堂作业。',
+    }
+    const labelled = notes[key] ? one(after,
+      new RegExp('(<h2 class="marker" id="sec-' + sec + '">[^<]+</h2>)', 'g'),
+      heading => heading + '<p class="exercise-source">' + notes[key] + '</p>') : after
+    total += verify(file, before, jump(labelled, 'sec-' + sec, '回到习题（解析就在每题下方）'), count)
   }
   {
     const file = 'microwave.html'
@@ -63,7 +74,10 @@ export function pairStudySolutions(root) {
       .replace(/<p><strong>([A-E]) · .*?<\/p>/gs, (q, id) => {
         require(final.has(id), file + ' missing final ' + id); return q + box(final.get(id))
       })
-    const paired = one(after, /(<h3 [^>]*id="sec-89">.*?<\/h3>)(.*?<\/ol>)/gs,
+    const sourced = after.replaceAll('1.9 用英文原题把这一章串起来', '1.9 用英文题意与变式把这一章串起来')
+    const labelled = one(sourced, /<h2 class="marker" id="sec-73">[^<]+<\/h2>/g,
+      heading => heading + '<p class="exercise-source">回查原题：Pozar《Microwave Engineering》第四版印刷第 17 页例 1.1、第 45 页题 1.2。本节按题意重述；读题卡、讲解图和变式不是教材原文。「旧卷读图」只提取条件，不是完整题面。</p>')
+    const paired = one(labelled, /(<h3 [^>]*id="sec-89">.*?<\/h3>)(.*?<\/ol>)/gs,
       (_, heading, list) => heading + pairList(list, block(answers, 'ol'), 'ol'))
     total += verify(file, before, jump(paired, 'sec-88', '回到章末自测（解析就在每题下方）'), 19)
   }
@@ -85,6 +99,17 @@ export function pairStudySolutions(root) {
       m => { oldSection = m; return '' })
     html = one(html, /<h2 id="test">[^<]+<\/h2>\n/g, m => m + oldSection.replace(
       '<h2 id="solutions">逐题解析</h2>', '<p id="solutions"><strong>逐题解析就在每道题下方，默认折叠。</strong></p>'))
+
+    const figures = [...before.matchAll(/<figure>\s*<img[^>]+src="assets\/82f703a609\.png"[^>]*>[\s\S]*?<\/figure>/g)]
+    require(figures.length === 1, file + ' missing original quiz figure')
+    const picture = '<details class="exercise-question-context"><summary>查看题图（A–D）</summary>' + figures[0][0] + '</details>\n'
+    html = one(html, /(<div id="q01" class="dsp-question"[^>]*>\s*<p>[\s\S]*?<\/p>\n)/g,
+      question => question + picture)
+    const quiz = s => [...s.matchAll(/<div id="q(\d{2})" class="dsp-question"[\s\S]*?<a href="#a\1">看解析<\/a>/g)].map(m => m[0])
+    require(quiz(before).length === 30 && JSON.stringify(quiz(before)) === JSON.stringify(quiz(html.replace(picture, ''))),
+      file + ' changed a quiz question, option, or input')
+    html = one(html, /<h2 id="test">[^<]+<\/h2>\n/g,
+      heading => heading + '<p class="exercise-source">这 30 道是本讲义互动自测，不是 Canvas 原作业或期末原题。保留原题面与选项；第 1 题可在题内查看配图。</p>')
     total += verify(file, before, html.replace('完成后到逐题解析中按题号展开核对', '完成后在每道题下方展开解析核对'), 30)
   }
   console.log(`Paired ${total} exercises with existing in-place solutions.`)
