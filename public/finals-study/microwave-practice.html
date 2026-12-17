@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从具体例子开始的原创期末自学资料。"><title>微波技术期末自学：从一根线，到一个微波网络</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="/communication-textbook/vendor/katex.min.css"></head><body><nav aria-label="站点导航"><a href="./">← 期末复习书架</a><a href="/communication-textbook/unit-05.html">通信原理第五章正式版</a><a href="microwave-focus/exam.html">考点精练</a><a href="microwave-focus/problems.html">120 道英文题</a><a href="microwave-focus/read.html">完整讲练</a></nav><main id="main"><article><header><p class="kicker">期末自学 · 分节讲解与带做</p><h1>微波技术期末自学：从一根线，到一个微波网络</h1><p class="subtle"><a href="microwave-practice.md">下载讲义 Markdown</a></p></header><details class="toc" open><summary>本页目录</summary><ul><li><a href="#sec-1">讲解</a></li><li><a href="#sec-9">习题</a></li><li><a href="#sec-10">原课件对照</a></li><li><a href="#sec-11">本班版本怎么读：第一晚先补这四章</a></li></ul></details><p><strong>适合第一次学，也适合期末补基础。</strong> 不预设你会史密斯圆图或 S 参数，只需要知道复数、欧姆定律和正弦量。先做 A、D、E；下一遍补 B、C、F、G。每节都从“发生了什么”开始，再算一道题。文末有分开的练习与答案。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从具体例子开始的原创期末自学资料。"><title>微波技术期末自学：从一根线，到一个微波网络</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="/communication-textbook/vendor/katex.min.css"></head><body><nav aria-label="站点导航"><a href="microwave.html">← 六章目录</a><a href="microwave-focus/exam.html">考点精练</a><a href="microwave-focus/problems.html">120 道英文题</a><a href="microwave-focus/read.html">完整讲练</a></nav><main id="main"><article><header><p class="kicker">期末自学 · 分节讲解与带做</p><h1>微波技术期末自学：从一根线，到一个微波网络</h1><p class="subtle"><a href="microwave-practice.md">下载讲义 Markdown</a></p></header><details class="toc" open><summary>本页目录</summary><ul><li><a href="#sec-1">讲解</a></li><li><a href="#sec-9">习题</a></li><li><a href="#sec-10">原课件对照</a></li><li><a href="#sec-11">六章复习与专项训练</a></li></ul></details><p><strong>适合第一次学，也适合期末补基础。</strong> 不预设你会史密斯圆图或 S 参数，只需要知道复数、欧姆定律和正弦量。先做 A、D、E；下一遍补 B、C、F、G。每节都从“发生了什么”开始，再算一道题。文末有分开的练习与答案。</p>
 <p><strong>范围说明</strong>：依据<a href="https://hsic.sjtu.edu.cn/Data/List/bkskc">交大本科《微波技术》公开课件目录（Lec 1–18）</a>与<a href="https://ee.sjtu.edu.cn/eelab/Web/Content/30">交大微波技术实验简介</a>整理。公开课件能定位知识顺序，但当前班级的 Canvas 课件、作业和考试范围未核对，不能把本文当作正式考纲。本讲义是七个单元的入门与题型复习，不代替全套课堂推导。本文采用 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{j\omega t}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8247em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ω</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span></span></span> 相量约定，线上的距离 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 从负载朝源为正；图表和题目采用教材常用的理想化模型。</p>
 <h2 class="marker" id="sec-1">讲解</h2>
 <h3 class="marker" id="sec-2">A｜为什么接一根线，阻抗会变？（Lec 1–5）</h3>
@@ -211,8 +211,10 @@ I=-20\log_{10}|S_{41}|,\quad D=I-C.</annotation></semantics></math></span><span 
 
 <h2 class="marker" id="sec-10">原课件对照</h2>
 <p><a href="https://hsic.sjtu.edu.cn/Data/List/bkskc">交大本科《微波技术》公开课件</a>：A、B 对照 Lec 3–5；C 对照 Lec 6–8；D 对照 Lec 9–13；E 对照 Lec 14–15；F 对照 Lec 16–17；G 对照 Lec 18。若考试提到具体微带、波导器件、谐振腔模或实验测量，以当前班上课件和要求补齐，不要仅用通用讲义猜范围。</p>
-<h2 class="marker" id="sec-11">本班版本怎么读：第一晚先补这四章</h2>
-<p>原先整理的 <a href="https://tavis-jiang.github.io/microwave-textbook/">EST3303-02《微波技术》本班课程版</a> 已经按课件整理成四章，另有本班作业与历史卷解析。本页是新写的入门桥梁和练习，不覆盖或替换旧正文；先读本页建立直觉，再回本班页核对符号、深度和题型。公开教学目录有谐振器和耦合器，但不据此断言本届必考。历史卷标题是《微波与天线》，不是你这学期同名课程的正式试卷。</p>
+<h2 class="marker" id="sec-11">六章复习与专项训练</h2>
+<p>按题型回到六章讲练。第一章用来快速自查。第四至六章先练 S 矩阵、单支节和矩形腔，所需的阻抗与截止计算分别见第二、三章。旧卷《微波与天线》用作相关题型训练。</p>
+
+<p><a href="microwave-focus/unit-05.html">第五章 · 匹配</a>　<a href="microwave-focus/unit-06.html">第六章 · 谐振</a>　<a href="microwave-focus/problems.html">120 道英文专项题</a></p>
 <div class="table-scroll" role="region" aria-label="可横向滚动的表格" tabindex="0"><table>
 <thead>
 <tr>
@@ -224,17 +226,17 @@ I=-20\log_{10}|S_{41}|,\quad D=I-C.</annotation></semantics></math></span><span 
 <tbody><tr>
 <td>不理解为什么一根电缆不同位置电压不同</td>
 <td>A，再做题 1、3</td>
-<td><a href="https://tavis-jiang.github.io/microwave-textbook/unit-01.html">第 1 章：微波与分布参数</a>、<a href="https://tavis-jiang.github.io/microwave-textbook/unit-02.html">第 2 章：传输线理论与暂态</a></td>
+<td><a href="https://tavisj.top/finals-study/microwave-focus/unit-01.html">第 1 章：微波与分布参数</a>、<a href="https://tavisj.top/finals-study/microwave-focus/unit-02.html">第 2 章：传输线理论与暂态</a></td>
 </tr>
 <tr>
 <td>波导截止、导波波长和场的方向总混</td>
 <td>C，再做题 4</td>
-<td><a href="https://tavis-jiang.github.io/microwave-textbook/unit-03.html">第 3 章：传输线与波导</a>、<a href="https://tavis-jiang.github.io/microwave-textbook/homework-23.html">损耗、截止衰减与平面线作业</a></td>
+<td><a href="https://tavisj.top/finals-study/microwave-focus/unit-03.html">第 3 章：传输线与波导</a>、<a href="https://tavis-jiang.github.io/microwave-textbook/homework-23.html">损耗、截止衰减与平面线作业</a></td>
 </tr>
 <tr>
 <td>S 矩阵会抄但看不懂端接、级联和四端口</td>
 <td>D，再做题 5、6</td>
-<td><a href="https://tavis-jiang.github.io/microwave-textbook/unit-04.html">第 4 章：微波网络与串扰</a>、<a href="https://tavis-jiang.github.io/microwave-textbook/homework-4.html">第四章作业与迁移训练</a></td>
+<td><a href="https://tavisj.top/finals-study/microwave-focus/unit-04.html">第 4 章：微波网络与串扰</a>、<a href="https://tavis-jiang.github.io/microwave-textbook/homework-4.html">第四章作业与迁移训练</a></td>
 </tr>
 <tr>
 <td>想练一套综合题</td>

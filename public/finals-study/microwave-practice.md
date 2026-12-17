@@ -126,15 +126,17 @@ $$
 
 [交大本科《微波技术》公开课件](https://hsic.sjtu.edu.cn/Data/List/bkskc)：A、B 对照 Lec 3–5；C 对照 Lec 6–8；D 对照 Lec 9–13；E 对照 Lec 14–15；F 对照 Lec 16–17；G 对照 Lec 18。若考试提到具体微带、波导器件、谐振腔模或实验测量，以当前班上课件和要求补齐，不要仅用通用讲义猜范围。
 
-## 本班版本怎么读：第一晚先补这四章
+## 六章复习与专项训练
 
-原先整理的 [EST3303-02《微波技术》本班课程版](https://tavis-jiang.github.io/microwave-textbook/) 已经按课件整理成四章，另有本班作业与历史卷解析。本页是新写的入门桥梁和练习，不覆盖或替换旧正文；先读本页建立直觉，再回本班页核对符号、深度和题型。公开教学目录有谐振器和耦合器，但不据此断言本届必考。历史卷标题是《微波与天线》，不是你这学期同名课程的正式试卷。
+按题型回到六章讲练。第一章用来快速自查。第四至六章先练 S 矩阵、单支节和矩形腔，所需的阻抗与截止计算分别见第二、三章。旧卷《微波与天线》用作相关题型训练。
+
+[第五章 · 匹配](https://tavisj.top/finals-study/microwave-focus/unit-05.html)　[第六章 · 谐振](https://tavisj.top/finals-study/microwave-focus/unit-06.html)　[120 道英文专项题](https://tavisj.top/finals-study/microwave-focus/problems.html)
 
 | 你现在卡在哪里 | 先用本页 | 再回本班材料 |
 |---|---|---|
-| 不理解为什么一根电缆不同位置电压不同 | A，再做题 1、3 | [第 1 章：微波与分布参数](https://tavis-jiang.github.io/microwave-textbook/unit-01.html)、[第 2 章：传输线理论与暂态](https://tavis-jiang.github.io/microwave-textbook/unit-02.html) |
-| 波导截止、导波波长和场的方向总混 | C，再做题 4 | [第 3 章：传输线与波导](https://tavis-jiang.github.io/microwave-textbook/unit-03.html)、[损耗、截止衰减与平面线作业](https://tavis-jiang.github.io/microwave-textbook/homework-23.html) |
-| S 矩阵会抄但看不懂端接、级联和四端口 | D，再做题 5、6 | [第 4 章：微波网络与串扰](https://tavis-jiang.github.io/microwave-textbook/unit-04.html)、[第四章作业与迁移训练](https://tavis-jiang.github.io/microwave-textbook/homework-4.html) |
+| 不理解为什么一根电缆不同位置电压不同 | A，再做题 1、3 | [第 1 章：微波与分布参数](https://tavisj.top/finals-study/microwave-focus/unit-01.html)、[第 2 章：传输线理论与暂态](https://tavisj.top/finals-study/microwave-focus/unit-02.html) |
+| 波导截止、导波波长和场的方向总混 | C，再做题 4 | [第 3 章：传输线与波导](https://tavisj.top/finals-study/microwave-focus/unit-03.html)、[损耗、截止衰减与平面线作业](https://tavis-jiang.github.io/microwave-textbook/homework-23.html) |
+| S 矩阵会抄但看不懂端接、级联和四端口 | D，再做题 5、6 | [第 4 章：微波网络与串扰](https://tavisj.top/finals-study/microwave-focus/unit-04.html)、[第四章作业与迁移训练](https://tavis-jiang.github.io/microwave-textbook/homework-4.html) |
 | 想练一套综合题 | E–G，再做题 7–9 | [历史卷独立解析（非官方答案）](https://tavis-jiang.github.io/microwave-textbook/exam.html)；优先二端口、波导、分支线三种题 |
 
 ### H｜本班常漏掉的两个桥段

@@ -1,0 +1,57 @@
+/* Shared reader theme owns the palette and the text size. */
+.study-reader .mw-home,.study-reader .mw-unit {--accent:var(--study-accent);--edge:var(--study-line);--tone:var(--study-tint)}
+.study-reader .mw-home .mw-lede {line-height:1.8;margin-top:1rem}
+.study-reader .mw-home .mw-index {padding:0;margin:1.4rem 0;list-style:none;border-top:1px solid var(--edge)}
+.study-reader .mw-home .mw-index li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.7rem;border-bottom:1px solid var(--edge);margin:0}
+.study-reader .mw-home .mw-index a {text-decoration:none}
+.study-reader .mw-home .mw-open {display:grid;grid-template-columns:2.55rem minmax(0,1fr);align-items:center;gap:.7rem;padding:.95rem .1rem}
+.mw-home .mw-open:hover b,.mw-home .mw-hubq:hover {text-decoration:underline;text-underline-offset:.2em}
+.study-reader .mw-home .mw-n {font-size:1.22rem;letter-spacing:.015em;color:var(--accent);font-variant-numeric:tabular-nums}
+.mw-home .mw-open b {font-size:1.04rem;font-weight:620}
+.mw-home .mw-open small {display:inline-block;margin-left:.65rem;font-size:.76rem;padding:.1em .5em;border-radius:.3rem;color:var(--accent);background:var(--tone);white-space:nowrap}
+.mw-home .mw-task {display:block;color:var(--study-muted);font-size:.9rem;font-weight:400;line-height:1.55;margin-top:.17rem}
+.study-reader .mw-home .mw-hubq {font-size:.88rem;padding:.65rem .5rem;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mw-sprints {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.8rem 1.1rem}
+.mw-units,.mw-more {display:flex;flex-wrap:wrap;gap:.48rem .64rem;align-items:center;margin:0 0 1.35rem}
+.study-reader .mw-units a {font-size:.9rem;padding:.35rem .6rem;border-radius:.4rem;white-space:nowrap;text-decoration:none}
+.mw-units a[aria-current],.mw-units a:hover {background:var(--tone);color:var(--study-ink);font-weight:650}
+.mw-unit .mw-eq {display:inline-block;vertical-align:middle;overflow-x:auto;max-width:100%;padding:.12rem .04rem;scrollbar-width:thin}
+.mw-unit .mw-eq .katex {font-size:1.05em}
+.mw-unit .mw-display {max-width:100%;overflow-x:auto;margin-block:.75rem}
+.mw-unit .mw-display .katex-display {padding-block:.4rem;margin:.3rem 0;font-size:1.04em}
+.study-reader .mw-boardtable {overflow-x:auto;max-width:100%;margin:1.3rem 0}
+.study-reader .mw-boardtable table {width:100%;font-size:.93em;line-height:1.65}
+.mw-unit .mw-boardtable th,.mw-unit .mw-boardtable td {min-width:6rem;white-space:normal}
+.mw-unit .mw-boardtable td .mw-eq {overflow:visible}
+.study-reader .mw-unit .mw-ref {color:var(--study-muted);font-size:.86rem;line-height:1.7;margin:.95rem 0}
+.mw-unit .mw-inline {margin:1.3rem 0 2rem}
+.study-reader .mw-unit h3 {margin:1.45rem 0 .55rem}
+.mw-unit .mw-inline p[lang] {color:var(--study-ink);line-height:1.65;margin:.8rem 0;overflow-wrap:break-word}
+.study-reader .mw-unit details {padding:.55rem .9rem;margin:.65rem 0}
+.mw-unit details[open] {background:var(--tone)}
+.mw-unit details[open] summary {margin-bottom:.4rem}
+.mw-unit .mw-more {margin:1.45rem 0 1.1rem;gap:.4rem 1rem}
+.study-reader .mw-unit .mw-drill-link {display:block;flex:0 0 100%;color:var(--accent);font-weight:650;padding:.4rem 0}
+.mw-unit footer {justify-content:space-between}
+.mw-unit figure {margin:1.1rem 0 1.7rem}
+.study-reader .mw-unit .mw-sheet {cursor:zoom-in;display:block;width:100%;padding:.5rem;background:white;border:1px solid var(--edge)}
+.study-reader .mw-unit .mw-sheet img {margin:0 auto}
+.study-reader .mw-unit figcaption {margin-top:.4rem;font-size:.8rem}
+.mw-unit .mw-pic div {max-height:74dvh;overflow:auto}
+.mw-unit .mw-pic img {cursor:zoom-in;background:white}
+.mw-unit .mw-pic img.zoom {max-width:none;width:max(1400px,165%);cursor:zoom-out}
+@media(max-width:520px) {
+ .study-reader .mw-home .mw-open {grid-template-columns:1.65rem minmax(0,1fr);gap:.35rem}
+ .mw-home .mw-task {font-size:.8rem}
+ .mw-home .mw-open b,.study-reader .mw-home .mw-n {font-size:.97rem}
+ .mw-home .mw-open small {margin-left:.35rem}
+ .study-reader .mw-home .mw-hubq {font-size:.81rem;padding-inline:0}
+ .mw-units {display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+ .study-reader .mw-units a {text-align:center;padding:.38rem .1rem}
+}
+@media print {
+ .mw-units,.mw-unit footer,.mw-more,.mw-pic,.study-reader>nav {display:none!important}
+ .mw-unit figure,.mw-boardtable,.mw-unit .mw-inline {break-inside:avoid}
+ .mw-unit .mw-eq,.mw-unit .mw-display,.mw-boardtable {overflow:visible}
+ .mw-unit .mw-sheet img {max-height:56mm;object-fit:contain}
+}

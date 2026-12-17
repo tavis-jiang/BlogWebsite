@@ -61,7 +61,7 @@ export function pairStudySolutions(root) {
     total += verify(file, before, jump(labelled, 'sec-' + sec, '回到习题（解析就在每题下方）'), count)
   }
   {
-    const file = 'microwave.html'
+    const file = 'microwave-first-full.html'
     const before = read(file)
     const answers = read('microwave-answers.html')
     const parts = new Map([...answers.matchAll(/<p><strong>(1\.\d+)<\/strong>.*?<\/p>/gs)].map(m => [m[1], m[0]]))
