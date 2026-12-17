@@ -1,6 +1,6 @@
 {
   "title": "学习资料看板",
-  "checked": "2026-12-15",
+  "checked": "2026-12-17",
   "courses": [
     {
       "id": "comms",
@@ -92,10 +92,30 @@
       "count": 6,
       "unit": "单元",
       "url": "https://tavisj.top/finals-study/microwave.html",
-      "desc": "从传输线、波导与微波网络，学到阻抗匹配和谐振器。",
-      "scope": "第 1–6 单元；新增 Smith 图、支节匹配、加载 Q 和腔体模式的算例。",
-      "keywords": "传输线 波长 反射 端接 史密斯 阻抗 谐振器 RLC 四分之一波长 支节 Q",
+      "desc": "先练 S 矩阵、单支节匹配和矩形腔设计。每题可单独看提示和分步解析。",
+      "scope": "第 1–6 单元，另有 15 道本班作业、旧卷与 120 道自编英文题。",
+      "keywords": "传输线 波长 反射 端接 史密斯 阻抗 谐振器 RLC 四分之一波长 支节 Q EST3303 唐旻 期末复习 考点精练 完整讲练 120 题库 英文专项题 S参数 S 参数 S矩阵 单支节匹配 矩形腔 Smith 圆图 作业 4.14 5.3 5.5",
       "links": [
+        [
+          "考点精练 · 先做四题",
+          "https://tavisj.top/finals-study/microwave-focus/exam.html",
+          "重点"
+        ],
+        [
+          "120 道英文题与解析",
+          "https://tavisj.top/finals-study/microwave-focus/problems.html",
+          "题库"
+        ],
+        [
+          "完整讲练与互动",
+          "https://tavisj.top/finals-study/microwave-focus/read.html",
+          "讲义"
+        ],
+        [
+          "本班 15 题与旧卷",
+          "https://tavisj.top/finals-study/microwave-focus/read.html#hw",
+          "原题"
+        ],
         [
           "第一章逐节讲解",
           "https://tavisj.top/finals-study/microwave.html",
