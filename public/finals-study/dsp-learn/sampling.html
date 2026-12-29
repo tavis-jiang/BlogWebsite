@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 讲 · 声音怎样变成一串数？</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="lesson.css">
+  <script src="sampling.js" defer></script>
+</head>
+<body>
+<main class="dsp-course dsp-lesson" lang="zh-CN">
+  <nav class="ds-nav" aria-label="所在位置">
+    <a data-directory href="index.html">← 数字信号处理</a>
+    <a href="https://tavisj.top/finals-study/#board-dsp">学习资料看板</a>
+  </nav>
+  <article>
+    <header class="ds-heading">
+      <p class="ds-kicker">第 1 讲　·　采样</p>
+      <h1>声音怎样变成一串数？</h1>
+      <p>你说一个“啊”，空气的压力在变，麦克风输出的电压也跟着变。现在只看其中 <strong>2 毫秒</strong>。第一步是决定<strong>什么时候读一次电压</strong>。</p>
+      <p class="ds-guide">先看圈出的点。按“下一点”，再换一个采样间隔，留意曲线和圆点各有什么变化。</p>
+    </header>
+
+    <figure class="ds-lab" aria-labelledby="lab-title">
+      <figcaption id="lab-title">
+        <span class="ds-legend"><i class="ds-wave-key"></i>麦克风电压</span>
+        <span class="ds-legend"><i class="ds-point-key"></i>采到的点</span>
+        <span class="ds-small">示意波形</span>
+      </figcaption>
+      <div class="ds-control" data-controls hidden>
+        <span id="interval-title">采样间隔 <var>T</var><sub>s</sub></span>
+        <div class="ds-steps" role="group" aria-labelledby="interval-title">
+          <button type="button" data-step="0.25" aria-pressed="false">0.25 ms</button>
+          <button type="button" data-step="0.5" aria-pressed="true">0.5 ms</button>
+          <button type="button" data-step="1" aria-pressed="false">1 ms</button>
+        </div>
+      </div>
+      <div class="ds-plot" data-plot>
+        <svg role="img" aria-label="每隔 0.5 毫秒采一次，0 到 2 毫秒含首尾共五点。第二个点在 0.5 毫秒，读数 0.8 伏。" viewBox="0 0 460 206" width="100%">
+          <path d="M32 84H432M32 18V150" stroke="currentColor" opacity=".45" fill="none"/>
+          <path d="M32 84C60 31 83 12 132 36S198 84 232 84S291 108 332 132S406 137 432 84" stroke="var(--ds-wave)" stroke-width="2.5" fill="none"/>
+          <path d="M132 84V36M332 84V132" stroke="var(--ds-point)" stroke-width="2.5"/>
+          <g fill="var(--ds-point)"><circle cx="32" cy="84" r="5"/><circle cx="132" cy="36" r="6"/><circle cx="232" cy="84" r="5"/><circle cx="332" cy="132" r="5"/><circle cx="432" cy="84" r="5"/></g>
+          <g fill="currentColor" text-anchor="middle" font-size="13"><text x="32" y="178">0</text><text x="132" y="178">0.5</text><text x="232" y="178">1</text><text x="332" y="178">1.5</text><text x="432" y="178">2</text><text x="232" y="202">时间（ms）</text></g>
+        </svg>
+      </div>
+      <div class="ds-reading" aria-live="polite" aria-atomic="true">
+        <span>编号 <b><var>n</var> = <span data-value="index">1</span></b></span>
+        <span>时刻 <b><span data-value="time">0.5</span> ms</b></span>
+        <span>电压 <b><span data-value="voltage">0.8</span> V</b></span>
+      </div>
+      <div class="ds-actions" data-controls hidden>
+        <div class="ds-transport" role="group" aria-label="选取样点">
+          <button type="button" data-first>首点</button>
+          <button type="button" data-prev aria-label="上一个采样点">← 上一点</button>
+          <button type="button" data-next aria-label="下一个采样点">下一点 →</button>
+        </div>
+        <button type="button" data-reset>复位</button>
+      </div>
+      <p class="ds-stats" aria-live="polite">
+        <span>含首尾共 <strong data-value="count">5</strong> 点</span>
+        <span>采样率 <strong data-value="rate">2000</strong> Hz</span>
+      </p>
+      <noscript>当前为静态示例。开启 JavaScript 后可以改变间隔、选取样点。</noscript>
+    </figure>
+    <p class="ds-guide">点图会选中时间上最近的样点。沿圈出的点向左读电压，向下读时刻和编号。ms 是毫秒，V 是伏，电压最多显示三位小数。</p>
+
+    <section aria-labelledby="read">
+      <h2 id="read">点的横坐标是时间，高度是电压</h2>
+      <p>每隔同样长的时间读一次电压，这个动作叫<strong>均匀采样</strong>。两次读数之间的时间叫<strong>采样间隔</strong>，也叫采样周期，写作 <var>T</var><sub>s</sub>。</p>
+      <p>点“复位”。从 0 ms 开始，起点就读了一次，给它编 <strong>0</strong> 号。再过 0.5 ms，读到第 2 个点，编号是 <strong>1</strong>，电压为 <strong>0.8 V</strong>。</p>
+      <div class="ds-example">
+        <p>编号 <var>n</var> 表示从起点走了几段，所以编号为 <var>n</var> 的点出现在</p>
+        <p class="ds-equation"><var>t</var><sub>n</sub> = <var>n</var> × <var>T</var><sub>s</sub></p>
+        <p><var>x</var>(<var>t</var>) 按时刻查曲线，<var>x</var>[<var>n</var>] 按编号查读数。把编号换成时刻，就有</p>
+        <p class="ds-equation"><var>x</var>[<var>n</var>] = <var>x</var>(<var>nT</var><sub>s</sub>)</p>
+        <p class="ds-equation"><var>x</var>[1] = <var>x</var>(0.5 ms) = 0.8 V</p>
+      </div>
+      <p>把五次读数按先后排好，就得到序列 <strong class="ds-numbers">0，0.8，0，−0.8，0</strong>，单位为伏。曲线上的每一刻都有电压，序列只在选中的时刻有读数。这就是课件第 5 页左下图里的<strong>离散时间信号</strong>。电压要记成哪一档，下一讲再看。</p>
+    </section>
+    <section aria-labelledby="rate">
+      <h2 id="rate">题目给了间隔，怎么算采样率？</h2>
+      <p><strong>采样率</strong> <var>f</var><sub>s</sub> 表示每秒采多少次。1 秒等于 1000 毫秒，所以 0.5 ms 要除以 1000，换成 0.0005 秒。用一秒除以每次的间隔，就得到每秒采样的次数。</p>
+      <p class="ds-equation ds-line"><span><var>f</var><sub>s</sub> = 1 / <var>T</var><sub>s</sub></span> <span>= 1 / (0.0005 s)</span> <span>= 2000 Hz</span></p>
+      <p>如果问的是<strong>这段图里有几个点</strong>，先看两端。0 到 2 ms 有 2 ÷ 0.5 = 4 段。加上起点那一次，共 5 点。用 5 除以 0.002 秒会多算起点，不能用来求这里的采样率。</p>
+      <details class="ds-fold">
+        <summary>换成 1 ms，为什么读数全是零？</summary>
+        <p>这时只在 0、1、2 ms 读数，曲线恰好在这三处穿过零。回看 0.5 ms，曲线仍有 0.8 V，却没有圆点。<strong>1 ms 处采到了零，0.5 ms 处根本没采。</strong>光看这一串零，不能断定原来的电压一直为零。</p>
+      </details>
+    </section>
+    <section id="try" class="ds-question" aria-labelledby="question">
+      <h2 id="question">换个条件，试着解释</h2>
+      <p>仍然从 0 ms 采到 2 ms，两端都采。把间隔从 0.5 ms 减半到 <strong>0.25 ms</strong>。同学说“采得快一倍，5 个点就变成 10 个”。你同意吗？请用图上的点和间隔说明理由。</p>
+      <a href="#lab-title">回到波形图 ↑</a>
+    </section>
+    <footer class="ds-source">
+      <p><strong>课件定位</strong>　陈文《数字信号处理》导论第 5 页左上与左下图、第 6 页话音记录示例。波形、数值、例题和变式均为自编。</p>
+      <p><strong>题型联系</strong>　2022–2023 学年第一学期 B 卷第三大题给出采样周期，第 3 问要求判断抽取后的采样率。本讲先练从间隔换算采样率，抽取留到采样率变换时再做。</p>
+      <a href="index.html">← 返回讲义目录</a>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

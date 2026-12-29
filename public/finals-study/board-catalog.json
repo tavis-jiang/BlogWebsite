@@ -161,11 +161,16 @@
       "group": "finals",
       "count": 8,
       "unit": "单元",
-      "url": "https://tavisj.top/finals-study/dsp-chapter/",
-      "desc": "离散序列、频域分析和数字滤波。第一章有 30 道互动自测。",
-      "scope": "第 1 章有逐节讲解和互动自测；后续单元补入变采样、线性相位、滤波设计与卷积例题。",
-      "keywords": "DSP DFT FFT Z变换 ROC 采样 数字滤波",
+      "url": "https://tavisj.top/finals-study/dsp-learn/",
+      "desc": "从一段录音开始学数字信号处理。点击课程名打开零基础互动讲义。",
+      "scope": "原教材 8 个单元保留。新讲义第 1 讲可以调节采样间隔，逐点查看编号、时刻与电压。",
+      "keywords": "DSP DFT FFT Z变换 ROC 采样 数字滤波 零基础 互动讲义 采样时刻 采样率 麦克风",
       "links": [
+        [
+          "第 1 讲 · 采样",
+          "https://tavisj.top/finals-study/dsp-learn/sampling.html",
+          "互动"
+        ],
         [
           "第一章与 30 题",
           "https://tavisj.top/finals-study/dsp-chapter/",
